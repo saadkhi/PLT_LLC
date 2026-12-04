@@ -6,7 +6,7 @@
     "dev": "next dev",
     "server": "next dev",
     "build": "next build",
-    "vercel-build": "tmp_schema=prisma/schema.vercel.tmp.prisma; trap 'rm -f \"$tmp_schema\"' EXIT; cp prisma/schema.prisma \"$tmp_schema\" && sed -i 's/provider = \"sqlite\"/provider = \"postgresql\"/g' \"$tmp_schema\" && sed -i '/url      = env(\"DATABASE_URL\")/a \\  directUrl = env(\"DIRECT_URL\")' \"$tmp_schema\" && prisma generate --schema \"$tmp_schema\" && next build",
+    "vercel-build": "tmp_schema=prisma/schema.vercel.tmp.prisma; trap 'rm -f \"$tmp_schema\"' EXIT; cp prisma/schema.prisma \"$tmp_schema\" && sed -i 's/provider = \"sqlite\"/provider = \"postgresql\"/g' \"$tmp_schema\" && sed -i '/url      = env(\"DATABASE_URL\")/a \\  directUrl = env(\"DIRECT_URL\")' \"$tmp_schema\" && export DIRECT_URL=\"${DIRECT_URL:-$DATABASE_URL}\" && prisma db push --schema \"$tmp_schema\" --skip-generate && prisma generate --schema \"$tmp_schema\" && next build",
     "start": "next start",
     "lint": "next lint",
     "postinstall": "prisma generate"
