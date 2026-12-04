@@ -56,7 +56,7 @@ const JobForm = ({ initialData }: JobFormProps) => {
         <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 max-w-4xl space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Job Title</label>
+                    <label className="block text-sm font-bold text-gray-700 mb-2 tracking-wide">Job Title</label>
                     <input
                         type="text"
                         name="title"
@@ -67,7 +67,7 @@ const JobForm = ({ initialData }: JobFormProps) => {
                     />
                 </div>
                 <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Location</label>
+                    <label className="block text-sm font-bold text-gray-700 mb-2 tracking-wide">Location</label>
                     <input
                         type="text"
                         name="location"
@@ -81,7 +81,7 @@ const JobForm = ({ initialData }: JobFormProps) => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Job Mode</label>
+                    <label className="block text-sm font-bold text-gray-700 mb-2 tracking-wide">Job Mode</label>
                     <select
                         name="job_mode"
                         value={formData.job_mode}
@@ -96,7 +96,7 @@ const JobForm = ({ initialData }: JobFormProps) => {
             </div>
 
             <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">About the Role</label>
+                <label className="block text-sm font-bold text-gray-700 mb-2 tracking-wide">About the Role</label>
                 <textarea
                     name="about_role"
                     value={formData.about_role}
@@ -108,7 +108,7 @@ const JobForm = ({ initialData }: JobFormProps) => {
             </div>
 
             <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Responsibilities</label>
+                <label className="block text-sm font-bold text-gray-700 mb-2 tracking-wide">Responsibilities</label>
                 <textarea
                     name="responsibilities"
                     value={formData.responsibilities}
@@ -121,7 +121,7 @@ const JobForm = ({ initialData }: JobFormProps) => {
             </div>
 
             <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Requirements</label>
+                <label className="block text-sm font-bold text-gray-700 mb-2 tracking-wide">Requirements</label>
                 <textarea
                     name="requirements"
                     value={formData.requirements}
@@ -134,7 +134,7 @@ const JobForm = ({ initialData }: JobFormProps) => {
             </div>
 
             <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Nice to Have</label>
+                <label className="block text-sm font-bold text-gray-700 mb-2 tracking-wide">Nice to Have</label>
                 <textarea
                     name="nice_to_have"
                     value={formData.nice_to_have}

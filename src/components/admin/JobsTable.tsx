@@ -37,7 +37,7 @@ const JobsTable = ({ initialJobs }: JobsTableProps) => {
         <>
             <div className="overflow-x-auto">
                 <table className="w-full text-left">
-                    <thead className="bg-gray-50 text-gray-400 text-[10px] font-bold uppercase tracking-[0.1em]">
+                    <thead className="bg-gray-50 text-gray-400 text-xs font-bold">
                         <tr>
                             <th className="px-8 py-5">Job Title</th>
                             <th className="px-8 py-5">Location</th>
@@ -50,12 +50,12 @@ const JobsTable = ({ initialJobs }: JobsTableProps) => {
                         {initialJobs.map((job) => (
                             <tr key={job.id} className="hover:bg-gray-50 transition group">
                                 <td className="px-8 py-5">
-                                    <p className="font-bold text-gray-900 group-hover:text-[#0A2540] transition">{job.title}</p>
+                                    <p className="font-bold text-gray-900 group-hover:text-navy-900 transition">{job.title}</p>
                                 </td>
                                 <td className="px-8 py-5 text-sm text-gray-500 font-medium">{job.location}</td>
                                 <td className="px-8 py-5">
-                                    <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${job.job_mode === 'Remote' ? 'bg-green-50 text-green-600' :
-                                        job.job_mode === 'On-site' ? 'bg-cyan-50 text-cyan-600' : 'bg-blue-50 text-blue-600'
+                                    <span className={`px-3 py-1 rounded-full text-xs font-bold ${job.job_mode === 'Remote' ? 'bg-green-50 text-green-600' :
+                                        job.job_mode === 'On-site' ? 'bg-cyan-50 text-cyan-600' : 'bg-navy-50 text-navy-700'
                                         }`}>
                                         {job.job_mode}
                                     </span>
@@ -69,7 +69,7 @@ const JobsTable = ({ initialJobs }: JobsTableProps) => {
                                         className="inline-flex items-center justify-center w-9 h-9 bg-gray-50 text-gray-400 rounded-xl hover:bg-navy-900 hover:text-white transition shadow-sm"
                                         title="Edit"
                                     >
-                                        <span className="text-[10px] uppercase font-black">Edit</span>
+                                        <span className="text-xs font-semibold">Edit</span>
                                     </Link>
                                     <button
                                         onClick={() => {
@@ -79,7 +79,7 @@ const JobsTable = ({ initialJobs }: JobsTableProps) => {
                                         className="inline-flex items-center justify-center w-9 h-9 bg-red-50 text-red-500 rounded-xl hover:bg-red-600 hover:text-white transition shadow-sm"
                                         title="Delete"
                                     >
-                                        <span className="text-[10px] uppercase font-black">Del</span>
+                                        <span className="text-xs font-semibold">Del</span>
                                     </button>
                                 </td>
                             </tr>
@@ -87,7 +87,7 @@ const JobsTable = ({ initialJobs }: JobsTableProps) => {
                         {initialJobs.length === 0 && (
                             <tr>
                                 <td colSpan={5} className="px-8 py-16 text-center">
-                                    <p className="text-gray-400 italic font-medium">No results matching your search.</p>
+                                    <p className="text-gray-400 font-medium">No results matching your search.</p>
                                 </td>
                             </tr>
                         )}

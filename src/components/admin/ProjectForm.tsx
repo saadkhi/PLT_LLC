@@ -75,7 +75,7 @@ const ProjectForm = ({ initialData, categories }: ProjectFormProps) => {
                 <h3 className="text-lg font-bold text-gray-900 border-b border-gray-50 pb-4">General Information</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="md:col-span-2">
-                        <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 font-inter">Project Title</label>
+                        <label className="block text-xs font-bold text-gray-400 mb-2 font-inter">Project Title</label>
                         <input
                             type="text"
                             value={formData.title}
@@ -86,7 +86,7 @@ const ProjectForm = ({ initialData, categories }: ProjectFormProps) => {
                     </div>
 
                     <div>
-                        <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 font-inter">Assigned Service</label>
+                        <label className="block text-xs font-bold text-gray-400 mb-2 font-inter">Assigned Service</label>
                         <select
                             value={formData.categoryId}
                             onChange={(e) => setFormData({ ...formData, categoryId: parseInt(e.target.value) })}
@@ -100,7 +100,7 @@ const ProjectForm = ({ initialData, categories }: ProjectFormProps) => {
                     </div>
 
                     <div>
-                        <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 font-inter">Project Link (Optional)</label>
+                        <label className="block text-xs font-bold text-gray-400 mb-2 font-inter">Project Link (Optional)</label>
                         <input
                             type="url"
                             value={formData.link}
@@ -110,7 +110,7 @@ const ProjectForm = ({ initialData, categories }: ProjectFormProps) => {
                     </div>
 
                     <div className="md:col-span-2">
-                        <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 font-inter">Description</label>
+                        <label className="block text-xs font-bold text-gray-400 mb-2 font-inter">Description</label>
                         <textarea
                             rows={4}
                             value={formData.description}
@@ -128,7 +128,7 @@ const ProjectForm = ({ initialData, categories }: ProjectFormProps) => {
                     <button
                         type="button"
                         onClick={handleAddImage}
-                        className="text-xs font-bold text-blue-600 hover:text-blue-800 transition uppercase tracking-widest"
+                        className="text-xs font-bold text-navy-700 hover:text-navy-900 transition"
                     >
                         + Add Image
                     </button>
@@ -158,7 +158,7 @@ const ProjectForm = ({ initialData, categories }: ProjectFormProps) => {
                                     <LucideImage className="w-10 h-10 opacity-20" />
                                 )}
                                 <label className="absolute inset-0 bg-navy-900/40 flex items-center justify-center opacity-0 hover:opacity-100 transition cursor-pointer">
-                                    <span className="text-white text-[10px] font-black uppercase tracking-widest bg-navy-900/20 px-3 py-1 rounded-full backdrop-blur-sm">Change</span>
+                                    <span className="text-white text-xs font-semibold bg-navy-900/20 px-3 py-1 rounded-full backdrop-blur-sm">Change</span>
                                     <input
                                         type="file"
                                         className="hidden"
@@ -181,7 +181,7 @@ const ProjectForm = ({ initialData, categories }: ProjectFormProps) => {
                             <div className="flex-1 space-y-4">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-1">
-                                        <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Metadata / Alt Text</label>
+                                        <label className="block text-xs font-semibold text-gray-400 ml-1">Metadata / Alt Text</label>
                                         <input
                                             type="text"
                                             placeholder="Descriptive text..."
@@ -191,7 +191,7 @@ const ProjectForm = ({ initialData, categories }: ProjectFormProps) => {
                                         />
                                     </div>
                                     <div className="space-y-1">
-                                        <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Display Priority</label>
+                                        <label className="block text-xs font-semibold text-gray-400 ml-1">Display Priority</label>
                                         <input
                                             type="number"
                                             value={img.order}
@@ -201,20 +201,20 @@ const ProjectForm = ({ initialData, categories }: ProjectFormProps) => {
                                     </div>
                                 </div>
                                 <div className="space-y-1">
-                                    <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Direct Asset Link</label>
+                                    <label className="block text-xs font-semibold text-gray-400 ml-1">Direct Asset Link</label>
                                     <input
                                         type="text"
                                         readOnly
                                         value={img.image}
                                         placeholder="No file selected"
-                                        className="w-full p-3 rounded-xl border border-transparent bg-gray-100 text-[10px] font-mono text-gray-400 select-all"
+                                        className="w-full p-3 rounded-xl border border-transparent bg-gray-100 text-xs font-mono text-gray-400 select-all"
                                     />
                                 </div>
                             </div>
                         </div>
                     ))}
                     {images.length === 0 && (
-                        <p className="text-center py-10 text-gray-400 text-sm italic">No images added yet.</p>
+                        <p className="text-center py-10 text-gray-400 text-sm">No images added yet.</p>
                     )}
                 </div>
             </div>

@@ -47,8 +47,8 @@ const Sidebar = () => {
     const NavContent = () => (
         <>
             <div className="p-8 border-b border-gray-50 bg-white">
-                <h1 className="text-xl font-black text-gray-900 tracking-tighter">PRIME<span className="text-gray-400">LINE</span></h1>
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">Agency Management</p>
+                <h1 className="text-xl font-semibold text-navy-900 tracking-tight">Primeline</h1>
+                <p className="text-xs text-gray-500 mt-1">Site admin</p>
             </div>
 
             <nav className="flex-1 p-6 space-y-2 overflow-y-auto bg-white">
@@ -60,12 +60,12 @@ const Sidebar = () => {
                             href={item.href}
                             onClick={() => setIsOpen(false)}
                             className={`flex items-center space-x-3 px-4 py-3 rounded-2xl transition-all duration-200 group ${isActive
-                                ? 'bg-navy-900 text-white shadow-lg shadow-gray-200 translate-x-1'
-                                : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'
+                                ? 'bg-navy-900 text-sand-paper shadow-navy-sm'
+                                : 'text-gray-600 hover:bg-gray-100 hover:text-navy-900'
                                 }`}
                         >
-                            <item.icon className={`w-5 h-5 transition-transform duration-200 group-hover:scale-110 ${isActive ? 'scale-110' : 'opacity-70'}`} />
-                            <span className="font-bold text-sm tracking-tight">{item.name}</span>
+                            <item.icon className={`w-5 h-5 transition-transform duration-200 ${isActive ? '' : 'opacity-70'}`} />
+                            <span className="font-medium text-sm">{item.name}</span>
                         </Link>
                     );
                 })}
@@ -76,7 +76,7 @@ const Sidebar = () => {
                     onClick={handleLogout}
                     className="w-full flex items-center space-x-3 px-4 py-3 rounded-2xl text-red-500 font-bold text-sm hover:bg-red-50 transition-colors group"
                 >
-                    <LogOut className="w-5 h-5 group-hover:rotate-12 transition-transform" />
+                    <LogOut className="w-5 h-5 " />
                     <span>Logout</span>
                 </button>
             </div>
@@ -87,7 +87,7 @@ const Sidebar = () => {
         <>
             {/* Mobile Header */}
             <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white border-b border-gray-100 flex items-center justify-between px-6 z-50">
-                <h1 className="text-lg font-black text-gray-900 tracking-tighter">PRIME<span className="text-gray-400">LINE</span></h1>
+                <h1 className="text-lg font-semibold text-navy-900 tracking-tight">Primeline</h1>
                 <button
                     onClick={() => setIsOpen(!isOpen)}
                     className="w-10 h-10 flex items-center justify-center bg-gray-50 rounded-xl text-gray-900"

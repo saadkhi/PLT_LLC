@@ -52,7 +52,7 @@ const IndustryForm = ({ initialData }: IndustryFormProps) => {
   return (
     <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 max-w-4xl space-y-6">
       <div>
-        <label className="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Industry Name</label>
+        <label className="block text-sm font-bold text-gray-700 mb-2 tracking-wide">Industry Name</label>
         <input
           type="text"
           name="name"
@@ -64,7 +64,7 @@ const IndustryForm = ({ initialData }: IndustryFormProps) => {
       </div>
 
       <div>
-        <label className="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Description</label>
+        <label className="block text-sm font-bold text-gray-700 mb-2 tracking-wide">Description</label>
         <textarea
           name="description"
           value={formData.description}
@@ -76,7 +76,7 @@ const IndustryForm = ({ initialData }: IndustryFormProps) => {
       </div>
 
       <div className="space-y-4">
-        <label className="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Industry Icon / Image</label>
+        <label className="block text-sm font-bold text-gray-700 mb-2 tracking-wide">Industry Icon / Image</label>
         <div className="flex items-center space-x-6 bg-gray-50 p-6 rounded-2xl border border-dashed border-gray-200">
           <div className="w-24 h-24 bg-white rounded-xl border border-gray-100 flex items-center justify-center overflow-hidden shrink-0 shadow-sm text-gray-200">
             {formData.image ? (
@@ -87,7 +87,7 @@ const IndustryForm = ({ initialData }: IndustryFormProps) => {
             )}
           </div>
           <div className="space-y-2 flex-1">
-            <label className="inline-block bg-navy-900 text-white px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-800 transition">
+            <label className="inline-block bg-navy-900 text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer hover:bg-gray-800 transition">
               Choose File
               <input
                 type="file"
@@ -106,9 +106,9 @@ const IndustryForm = ({ initialData }: IndustryFormProps) => {
                 }}
               />
             </label>
-            <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Supports PNG, JPG (Max 2MB)</p>
+            <p className="text-xs text-gray-400 font-bold">Supports PNG, JPG (Max 2MB)</p>
             {formData.image && (
-              <p className="text-[10px] font-mono text-gray-400 truncate max-w-xs">{formData.image}</p>
+              <p className="text-xs font-mono text-gray-400 truncate max-w-xs">{formData.image}</p>
             )}
           </div>
         </div>

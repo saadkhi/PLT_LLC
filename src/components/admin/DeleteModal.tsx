@@ -20,7 +20,7 @@ const DeleteModal = ({ isOpen, onClose, onConfirm, itemName }: DeleteModalProps)
                     <div className="w-16 h-16 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
                         <AlertTriangle className="w-8 h-8" />
                     </div>
-                    <h2 className="text-2xl font-extrabold text-gray-900">Are you sure?</h2>
+                    <h2 className="text-2xl font-semibold text-gray-900">Are you sure?</h2>
                     <p className="text-gray-500 mt-2 font-medium">
                         You are about to permanently delete <span className="text-gray-900 font-bold">&quot;{itemName}&quot;</span>. This action cannot be undone.
                     </p>

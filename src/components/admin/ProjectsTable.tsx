@@ -37,7 +37,7 @@ const ProjectsTable = ({ initialProjects }: ProjectsTableProps) => {
         <>
             <div className="overflow-x-auto">
                 <table className="w-full text-left">
-                    <thead className="bg-gray-50 text-gray-400 text-[10px] font-bold uppercase tracking-[0.1em]">
+                    <thead className="bg-gray-50 text-gray-400 text-xs font-bold">
                         <tr>
                             <th className="px-8 py-5">Title</th>
                             <th className="px-8 py-5">Category</th>
@@ -49,14 +49,14 @@ const ProjectsTable = ({ initialProjects }: ProjectsTableProps) => {
                         {initialProjects.map((project) => (
                             <tr key={project.id} className="hover:bg-gray-50 transition group">
                                 <td className="px-8 py-5">
-                                    <p className="font-bold text-gray-900 group-hover:text-[#0A2540] transition">{project.title}</p>
+                                    <p className="font-bold text-gray-900 group-hover:text-navy-900 transition">{project.title}</p>
                                 </td>
                                 <td className="px-8 py-5">
-                                    <span className="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                                    <span className="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-bold">
                                         {project.category?.name || 'N/A'}
                                     </span>
                                 </td>
-                                <td className="px-8 py-5 text-sm text-blue-500 font-medium">
+                                <td className="px-8 py-5 text-sm text-navy-700 font-medium">
                                     {project.link ? (
                                         <a href={project.link} target="_blank" className="hover:underline">Visit Site</a>
                                     ) : '—'}
@@ -67,7 +67,7 @@ const ProjectsTable = ({ initialProjects }: ProjectsTableProps) => {
                                         className="inline-flex items-center justify-center w-9 h-9 bg-gray-50 text-gray-400 rounded-xl hover:bg-navy-900 hover:text-white transition shadow-sm"
                                         title="Edit"
                                     >
-                                        <span className="text-[10px] uppercase font-black">Edit</span>
+                                        <span className="text-xs font-semibold">Edit</span>
                                     </Link>
                                     <button
                                         onClick={() => {
@@ -77,7 +77,7 @@ const ProjectsTable = ({ initialProjects }: ProjectsTableProps) => {
                                         className="inline-flex items-center justify-center w-9 h-9 bg-red-50 text-red-500 rounded-xl hover:bg-red-600 hover:text-white transition shadow-sm"
                                         title="Delete"
                                     >
-                                        <span className="text-[10px] uppercase font-black">Del</span>
+                                        <span className="text-xs font-semibold">Del</span>
                                     </button>
                                 </td>
                             </tr>
@@ -85,7 +85,7 @@ const ProjectsTable = ({ initialProjects }: ProjectsTableProps) => {
                         {initialProjects.length === 0 && (
                             <tr>
                                 <td colSpan={4} className="px-8 py-16 text-center">
-                                    <p className="text-gray-400 italic font-medium">No projects found matching your search.</p>
+                                    <p className="text-gray-400 font-medium">No projects found matching your search.</p>
                                 </td>
                             </tr>
                         )}

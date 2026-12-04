@@ -37,7 +37,7 @@ const ApplicationsTable = ({ initialApplications }: ApplicationsTableProps) => {
         <>
             <div className="overflow-x-auto">
                 <table className="w-full text-left">
-                    <thead className="bg-gray-50 text-gray-400 text-[10px] font-bold uppercase tracking-[0.1em]">
+                    <thead className="bg-gray-50 text-gray-400 text-xs font-bold">
                         <tr>
                             <th className="px-8 py-5">Applicant</th>
                             <th className="px-8 py-5">Job Title</th>
@@ -50,7 +50,7 @@ const ApplicationsTable = ({ initialApplications }: ApplicationsTableProps) => {
                         {initialApplications.map((app) => (
                             <tr key={app.id} className="hover:bg-gray-50 transition group">
                                 <td className="px-8 py-5">
-                                    <p className="font-bold text-gray-900 group-hover:text-[#0A2540] transition">{app.name}</p>
+                                    <p className="font-bold text-gray-900 group-hover:text-navy-900 transition">{app.name}</p>
                                 </td>
                                 <td className="px-8 py-5 text-sm text-gray-500 font-medium">{app.job?.title || 'N/A'}</td>
                                 <td className="px-8 py-5 text-sm text-gray-500 font-medium">{app.email}</td>
@@ -63,7 +63,7 @@ const ApplicationsTable = ({ initialApplications }: ApplicationsTableProps) => {
                                         className="inline-flex items-center justify-center w-9 h-9 bg-gray-50 text-gray-400 rounded-xl hover:bg-navy-900 hover:text-white transition shadow-sm"
                                         title="View Details"
                                     >
-                                        <span className="text-[10px] uppercase font-black">View</span>
+                                        <span className="text-xs font-semibold">View</span>
                                     </Link>
                                     <button
                                         onClick={() => {
@@ -73,7 +73,7 @@ const ApplicationsTable = ({ initialApplications }: ApplicationsTableProps) => {
                                         className="inline-flex items-center justify-center w-9 h-9 bg-red-50 text-red-500 rounded-xl hover:bg-red-600 hover:text-white transition shadow-sm"
                                         title="Delete"
                                     >
-                                        <span className="text-[10px] uppercase font-black">Del</span>
+                                        <span className="text-xs font-semibold">Del</span>
                                     </button>
                                 </td>
                             </tr>
@@ -81,7 +81,7 @@ const ApplicationsTable = ({ initialApplications }: ApplicationsTableProps) => {
                         {initialApplications.length === 0 && (
                             <tr>
                                 <td colSpan={5} className="px-8 py-16 text-center">
-                                    <p className="text-gray-400 italic font-medium">No applications found matching your search.</p>
+                                    <p className="text-gray-400 font-medium">No applications found matching your search.</p>
                                 </td>
                             </tr>
                         )}

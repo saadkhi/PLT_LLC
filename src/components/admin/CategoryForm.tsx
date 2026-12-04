@@ -56,7 +56,7 @@ const CategoryForm = ({ initialData }: CategoryFormProps) => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="md:col-span-2 space-y-2">
-                        <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 font-inter">Service Title</label>
+                        <label className="block text-xs font-bold text-gray-400 mb-2 font-inter">Service Title</label>
                         <input
                             type="text"
                             value={formData.name}
@@ -68,7 +68,7 @@ const CategoryForm = ({ initialData }: CategoryFormProps) => {
                     </div>
 
                     <div className="md:col-span-2 space-y-2">
-                        <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 font-inter">Description</label>
+                        <label className="block text-xs font-bold text-gray-400 mb-2 font-inter">Description</label>
                         <textarea
                             rows={4}
                             value={formData.description}
@@ -79,7 +79,7 @@ const CategoryForm = ({ initialData }: CategoryFormProps) => {
                     </div>
 
                     <div className="md:col-span-2 space-y-4 pt-4 border-t border-gray-50">
-                        <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 font-inter">Homepage Visual (Optional)</label>
+                        <label className="block text-xs font-bold text-gray-400 mb-2 font-inter">Homepage Visual (Optional)</label>
                         <div className="flex items-center gap-6 p-6 bg-gray-50 rounded-3xl border border-dashed border-gray-200">
                             <div className="w-16 h-16 bg-white rounded-xl border border-gray-100 flex items-center justify-center overflow-hidden relative shadow-sm text-gray-200">
                                 {formData.homepage_image ? (
@@ -90,7 +90,7 @@ const CategoryForm = ({ initialData }: CategoryFormProps) => {
                                 )}
                             </div>
                             <div className="space-y-2 flex-1">
-                                <label className="inline-block bg-white text-[#0A2540] border border-gray-200 px-4 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-100 transition shadow-sm">
+                                <label className="inline-block bg-white text-navy-900 border border-gray-200 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer hover:bg-gray-100 transition shadow-sm">
                                     Set Home Icon
                                     <input
                                         type="file"
@@ -110,13 +110,13 @@ const CategoryForm = ({ initialData }: CategoryFormProps) => {
                                         }}
                                     />
                                 </label>
-                                <p className="text-[10px] text-gray-400 font-medium italic">Custom icon for homepage grid (Text-only visual currently preferred)</p>
+                                <p className="text-xs text-gray-400 font-medium">Custom icon for homepage grid (Text-only visual currently preferred)</p>
                             </div>
                         </div>
                     </div>
 
                     <div className="md:col-span-2 space-y-4">
-                        <label className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 font-inter">Service Detailed Banner / Icon</label>
+                        <label className="block text-xs font-bold text-gray-400 mb-2 font-inter">Service Detailed Banner / Icon</label>
                         <div className="flex items-center gap-6 p-6 bg-gray-50 rounded-3xl border border-dashed border-gray-200">
                             <div className="w-24 h-24 bg-white rounded-2xl border border-gray-100 flex items-center justify-center overflow-hidden relative shadow-sm text-gray-200">
                                 {formData.image ? (
@@ -127,7 +127,7 @@ const CategoryForm = ({ initialData }: CategoryFormProps) => {
                                 )}
                             </div>
                             <div className="space-y-2 flex-1">
-                                <label className="inline-block bg-navy-900 text-white px-6 py-2 rounded-xl text-xs font-bold uppercase tracking-widest cursor-pointer hover:bg-gray-800 transition shadow-lg shadow-gray-200">
+                                <label className="inline-block bg-navy-900 text-white px-6 py-2 rounded-xl text-xs font-bold cursor-pointer hover:bg-gray-800 transition shadow-lg shadow-gray-200">
                                     Choose Icon
                                     <input
                                         type="file"
@@ -147,7 +147,7 @@ const CategoryForm = ({ initialData }: CategoryFormProps) => {
                                         }}
                                     />
                                 </label>
-                                <p className="text-[10px] text-gray-400 font-medium">Used on main Services portal</p>
+                                <p className="text-xs text-gray-400 font-medium">Used on main Services portal</p>
                             </div>
                         </div>
                     </div>

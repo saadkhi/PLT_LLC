@@ -22,7 +22,7 @@ export async function POST(request: Request) {
             return NextResponse.json({ error: 'Please provide a valid email address' }, { status: 400 });
         }
 
-        const contactMessage = await prisma.contactMessage.create({
+        await prisma.contactMessage.create({
             data: {
                 name,
                 email,
@@ -34,7 +34,12 @@ export async function POST(request: Request) {
         // TODO: Send email using Resend/SendGrid
         // await sendEmail({ to: 'saadali598@yahoo.com', ... })
 
-        return NextResponse.json({ success: true, message: 'Message sent successfully', data: contactMessage });
+        // A plain form post (no script) goes back to the contact page with a status line.
+        if ((request.headers.get('accept') || '').includes('text/html')) {
+            return NextResponse.redirect(new URL('/contact?sent=1#audit', request.url), 303);
+        }
+
+        return NextResponse.json({ success: true, message: 'Message sent successfully' });
     } catch (error) {
         console.error('Contact API Error:', error);
         return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
