@@ -8,6 +8,8 @@
   --background: #f7f2e8;
   --foreground: #10204d;
   --accent: #062b8a;
+  --font-host: "Host Grotesk";
+  --font-mono: "JetBrains Mono";
 }
 
 html { overflow-y: scroll; }
