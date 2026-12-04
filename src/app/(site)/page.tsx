@@ -74,7 +74,11 @@ export default async function Home() {
                         <div><dt>Founded</dt><dd>2019</dd></div>
                         <div><dt>Offices</dt><dd>Texas · Pakistan</dd></div>
                         <div><dt>Practices</dt><dd>{categories.length}</dd></div>
-                        <div><dt>Projects shown</dt><dd>{projectCount}</dd></div>
+                        {projectCount > 0 ? (
+                            <div><dt>Projects shown</dt><dd>{projectCount}</dd></div>
+                        ) : (
+                            <div><dt>First step</dt><dd>A free audit</dd></div>
+                        )}
                         <div><dt>Open roles</dt><dd>{jobs.length}</dd></div>
                     </dl>
                 </div>
@@ -110,9 +114,19 @@ export default async function Home() {
                             )}
                             <div className="panel__meta">
                                 <div><span className="lbl dim">Practice</span><span className="lbl">{category.name}</span></div>
-                                <div><span className="lbl dim">Projects</span><span className="lbl">{category.projects.length}</span></div>
-                                <div><span className="lbl dim">Latest</span><span className="lbl">{latest ? latest.title : "Ask us for examples"}</span></div>
-                                <a className="lbl panel__link" href={`/projects/category/${category.id}`} data-scramble>See the work ↗</a>
+                                {latest ? (
+                                    <>
+                                        <div><span className="lbl dim">Projects</span><span className="lbl">{category.projects.length}</span></div>
+                                        <div><span className="lbl dim">Latest</span><span className="lbl">{latest.title}</span></div>
+                                        <a className="lbl panel__link" href={`/projects/category/${category.id}`} data-scramble>See the work ↗</a>
+                                    </>
+                                ) : (
+                                    <>
+                                        <div><span className="lbl dim">Examples</span><span className="lbl">Shared on request</span></div>
+                                        <div><span className="lbl dim">Start with</span><span className="lbl">A free audit</span></div>
+                                        <a className="lbl panel__link" href="/contact#audit" data-scramble>Ask for examples ↗</a>
+                                    </>
+                                )}
                                 <span className="lbl panel__n">{String(i + 1).padStart(2, "0")}/{String(practices.length).padStart(2, "0")}</span>
                             </div>
                         </article>

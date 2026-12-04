@@ -27,7 +27,7 @@ export default async function PortfolioPage() {
                 title="Work we have built"
                 lead="AI systems, web and mobile apps, data platforms and marketing work. Each project below is grouped by the practice that built it."
                 facts={[
-                    { label: "Projects shown", value: String(total) },
+                    { label: "Projects shown", value: total ? String(total) : "Shared on request" },
                     { label: "Practices", value: String(withWork.length || categories.length) },
                     { label: "Built by", value: "Texas and Pakistan" },
                 ]}

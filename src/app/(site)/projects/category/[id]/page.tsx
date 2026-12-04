@@ -37,7 +37,7 @@ export default async function ProjectCategoryPage({ params }: { params: Promise<
                 title={look.short}
                 lead={category.description || `Projects our ${category.name} team has built and shipped for clients.`}
                 facts={[
-                    { label: "Projects", value: String(category.projects.length) },
+                    { label: "Projects", value: category.projects.length ? String(category.projects.length) : "Shared on request" },
                     { label: "Practice", value: category.name },
                 ]}
                 action={{ href: "/contact#audit", label: "Book a free audit" }}

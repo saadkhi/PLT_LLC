@@ -61,8 +61,14 @@ export default async function ServicesPage() {
                                 <h2>{category.name}</h2>
                                 <div className="prac__body">
                                     <p>{category.description || "Ask us about this practice and the projects we have shipped in it."}</p>
-                                    <span className="lbl">{category._count.projects === 1 ? "1 project" : `${category._count.projects} projects`} in our portfolio</span>
-                                    <a className="more lbl" href={`/projects/category/${category.id}`} data-scramble>See the work<Arrow /></a>
+                                    {category._count.projects > 0 ? (
+                                        <>
+                                            <span className="lbl">{category._count.projects === 1 ? "1 project" : `${category._count.projects} projects`} in our portfolio</span>
+                                            <a className="more lbl" href={`/projects/category/${category.id}`} data-scramble>See the work<Arrow /></a>
+                                        </>
+                                    ) : (
+                                        <a className="more lbl" href="/contact#audit" data-scramble>Ask for examples<Arrow /></a>
+                                    )}
                                 </div>
                                 <div className="prac__vis">
                                     <Shader variant={look.variant} />

@@ -22,7 +22,7 @@ export default async function CareersPage() {
                 title="Build it with us"
                 lead="We hire engineers, designers and marketers who like shipping real work for real clients. Apply online in a few minutes, with a link to your CV."
                 facts={[
-                    { label: "Open roles", value: String(jobs.length) },
+                    { label: "Open roles", value: jobs.length ? String(jobs.length) : "None right now" },
                     { label: "Remote roles", value: String(remote) },
                     { label: "Hours", value: "Flexible" },
                     { label: "Offices", value: "Texas and Pakistan" },
