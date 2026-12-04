@@ -1,35 +1,36 @@
 import React from "react";
 
-/** The kit's drawn arrow: it slides on hover (assets/motion). Goes inside a .btn or .link. */
+/** A thin arrow that slides on hover. Goes inside a .cta, .row or .more link. */
 export function Arrow() {
     return (
-        <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-            <path className="m-arrow__stem" d="M1 6h8" />
-            <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+        <svg className="arw" viewBox="0 0 14 14" aria-hidden="true">
+            <path d="M2 12 12 2M4.5 2H12v7.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
         </svg>
     );
 }
 
-export function Chevron() {
+/** The mark: a P in one stroke with a point beside it, like a cursor after the name. */
+export function Mark({ className = "" }: { className?: string }) {
     return (
-        <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
-            <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <svg className={`mark ${className}`.trim()} viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M8 35V5h12a9 9 0 0 1 0 18H8" fill="none" stroke="currentColor" strokeWidth="3.6" />
+            <rect x="27" y="29" width="6" height="6" fill="currentColor" />
         </svg>
     );
 }
 
-/** The wordmark: the name alone in the display face (the dealt mark is "wordmark"). */
-export function Wordmark() {
+/** A small uppercase label that decodes on hover. */
+export function Label({ children, as: Tag = "span", className = "" }: { children: React.ReactNode; as?: "span" | "p" | "h2" | "h3"; className?: string }) {
     return (
-        <a className="nav__logo" href="/" aria-label="Primeline IT Services, home">
-            Primeline
-        </a>
+        <Tag className={`lbl ${className}`.trim()} data-scramble>
+            {children}
+        </Tag>
     );
 }
 
-/** Static kit markup written in this repo (never visitor data). */
-export function html(markup: string) {
-    return { __html: markup };
+/** A section's running number, like /03. */
+export function Index({ n }: { n: number }) {
+    return <span className="lbl idx">/{String(n).padStart(2, "0")}</span>;
 }
 
 /** A stable anchor id for a service or category name. */
@@ -41,12 +42,37 @@ export function slug(value: string) {
         .replace(/^-+|-+$/g, "");
 }
 
-export function formatDate(value: Date | string) {
-    return new Date(value).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+/** The nav's service links point at these anchors; a category takes the one its name matches. */
+export function practiceKey(name: string) {
+    const n = name.toLowerCase();
+    if (/\bai\b|artificial|automation|machine/.test(n)) return "ai";
+    if (/web|app|software|development/.test(n)) return "software";
+    if (/data|analytic/.test(n)) return "data";
+    if (/marketing|seo|social/.test(n)) return "marketing";
+    return slug(name);
 }
 
-/** A real brand icon from /assets/icons (local files, full colour). */
-export function BrandIcon({ id, alt = "" }: { id: string; alt?: string }) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img data-icon={id} src={`/assets/icons/${id}.svg`} alt={alt} width={28} height={28} loading="lazy" />;
+/** The short name a practice wears in giant type, and the shader that pictures it. */
+export function practiceLook(name: string): { short: string; variant: number } {
+    switch (practiceKey(name)) {
+        case "ai":
+            return { short: "AI & Automation", variant: 1 };
+        case "software":
+            return { short: "Web & Apps", variant: 2 };
+        case "data":
+            return { short: "Data", variant: 3 };
+        case "marketing":
+            return { short: "Marketing", variant: 4 };
+        default:
+            return { short: name, variant: 0 };
+    }
+}
+
+export function formatDate(value: Date | string) {
+    return new Date(value).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+}
+
+/** True for the old bundled clip-art PNGs (bare file names such as "AI.png"), not uploaded photos. */
+export function isLegacyIcon(src: string | null | undefined) {
+    return Boolean(src && !src.startsWith("/") && !src.startsWith("http") && !src.startsWith("data:"));
 }

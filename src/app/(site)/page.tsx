@@ -1,213 +1,187 @@
 import React from "react";
 import prisma from "@/lib/prisma";
-import { Arrow, BrandIcon, html } from "@/components/site/ui";
-import { APP_CHAT, APP_WINDOW, DG_AGENT, DG_DATA, HERO_COLLAGE } from "@/components/site/homeMarkup";
+import { getImageUrl } from "@/lib/utils";
+import Shader from "@/components/site/Shader";
+import AgentLog from "@/components/site/AgentLog";
+import { Arrow, Index, Label, isLegacyIcon, practiceKey, practiceLook } from "@/components/site/ui";
 
 export const dynamic = "force-dynamic";
 
-const steps = [
-    { n: "01", icon: "search", title: "Audit", text: "We sit with your team, list every manual task and rank them by hours lost and how well AI can take them over." },
-    { n: "02", icon: "list-checks", title: "Design", text: "A plan for the few changes that pay first: which data, which model, which tools it connects to, and what it costs to run." },
-    { n: "03", icon: "code-xml", title: "Build", text: "We build it inside your own systems, test it on real cases and launch it with your team in the loop." },
-    { n: "04", icon: "rocket", title: "Run", text: "We watch accuracy, retrain on your corrections and add the next task once the first one runs on its own." },
-];
-
-const tools: [string, string][] = [
-    ["openai", "OpenAI"], ["claude", "Claude"], ["hugging-face", "Hugging Face"], ["langchain", "LangChain"],
-    ["python", "Python"], ["nextjs", "Next.js"], ["nodejs", "Node.js"], ["react", "React"],
-    ["aws", "AWS"], ["google-cloud", "Google Cloud"], ["azure", "Azure"], ["vercel", "Vercel"],
-    ["postgres", "PostgreSQL"], ["mongodb", "MongoDB"], ["shopify", "Shopify"], ["hubspot", "HubSpot"],
-    ["salesforce", "Salesforce"], ["slack", "Slack"], ["zapier", "Zapier"], ["n8n", "n8n"],
+const services = [
+    { word: "AI agents", href: "/services#ai", note: "Answer customers, sort mail, fill in records" },
+    { word: "Automation", href: "/services#ai", note: "The copying and re-typing, done for you" },
+    { word: "Web & apps", href: "/services#software", note: "Next.js, Node and React, tested and shipped" },
+    { word: "Data & BI", href: "/services#data", note: "One warehouse, dashboards, forecasts" },
+    { word: "Marketing", href: "/services#marketing", note: "Search, paid social and content, measured" },
 ];
 
 export default async function Home() {
-    const jobs = await prisma.job.findMany({ orderBy: { posted_at: "desc" }, take: 3 });
+    const [categories, jobs, projectCount] = await Promise.all([
+        prisma.category.findMany({
+            orderBy: { id: "asc" },
+            include: { projects: { orderBy: { id: "desc" }, include: { images: { orderBy: { order: "asc" } } } } },
+        }),
+        prisma.job.findMany({ orderBy: { posted_at: "desc" }, take: 4 }),
+        prisma.project.count(),
+    ]);
+    const practices = [...categories].sort((a, b) => b.projects.length - a.projects.length);
 
     return (
         <>
-            {/* HERO: triptych. The h1 on span-3, the collage of AI work on span-6, the button on span-3. */}
-            <section className="hero hero--triptych" data-enter aria-labelledby="hero-h">
-                <div className="wrap">
-                    <div className="hero-text grid hero__grid">
-                        <div className="span-3">
-                            <h1 id="hero-h">AI and software for growing businesses</h1>
-                            <p className="hero__lead">Since 2019 we have found the manual work in growing companies, built the AI to do it and kept it running. The first audit is free.</p>
-                        </div>
-                        <div
-                            className="ly-collage span-6 start-4"
-                            role="img"
-                            aria-label="Work Primeline builds: a support agent moving a delivery, the code and deploy behind it, and a stock forecast from synced sales data"
-                            dangerouslySetInnerHTML={html(HERO_COLLAGE)}
-                        />
-                        <div className="span-3 start-10 hero__cta">
-                            <a className="btn btn--primary" href="/contact#audit">Book a free audit<Arrow /></a>
-                        </div>
+            {/* /01 INTRO: the name across the screen on a beam of light that follows the pointer. */}
+            <section className="intro" aria-labelledby="hero-h">
+                <Shader variant={0} className="intro__bg" />
+                <p className="intro__word" aria-hidden="true">
+                    <span data-fit data-chars>Primeline</span>
+                </p>
+                <div className="intro__foot">
+                    <span className="lbl">(Scroll)</span>
+                    <div className="intro__copy">
+                        <h1 id="hero-h" className="lbl">AI and software for growing businesses</h1>
+                        <p className="lbl intro__lead">Since 2019 we find the manual work, build the AI that does it and keep it running. The first audit is free.</p>
                     </div>
+                    <Index n={1} />
                 </div>
             </section>
 
-            {/* APP FRAME: one system shown whole, the inbox beside the open thread, on the page's one effect. */}
-            <section className="section" id="agent" aria-labelledby="agent-h">
-                <div className="wrap">
-                    <div className="grid">
-                        <div className="span-5">
-                            <h2 id="agent-h">An AI agent on your support inbox. <span className="muted">One of the systems we build.</span></h2>
-                        </div>
-                        <div className="span-6 start-7 stack-4">
-                            <p className="muted">It reads each message, finds the order it is about, drafts the reply and passes anything unusual to a person. Your team approves, and every edit makes the next draft better.</p>
-                            <p><a className="link" href="/services#ai">AI and automation services<Arrow /></a></p>
-                        </div>
+            {/* /02 THE STUDIO: what we are, one system shown at work, and the facts. */}
+            <section className="sec" id="studio" aria-labelledby="studio-h">
+                <div className="row-head">
+                    <Index n={2} />
+                    <Label as="h2">The studio</Label>
+                    <span className="lbl">Every step, from the audit to the system that runs</span>
+                </div>
+                <p id="studio-h" className="statement" data-words>
+                    Primeline is an AI and software studio. Since 2019 we have found the manual work inside growing companies, built the agents, apps and data systems that take it over, and stayed on to keep them accurate.
+                </p>
+                <div className="reel">
+                    <div className="reel__side">
+                        <span className="lbl">System in action</span>
+                        <span className="lbl">(2019 — {new Date().getFullYear()})</span>
                     </div>
-                    <div className="frame app-stage fill" data-visual data-fx="grain-gradient" data-fx-seed="7">
-                        <div className="ui app" role="img" aria-label="The support agent's inbox beside an open conversation, where it moved a delivery to Friday" data-ui-pause-host>
-                            <div className="app__pane app__pane--list" dangerouslySetInnerHTML={html(APP_WINDOW)} />
-                            <div className="app__pane app__pane--open" data-ui-loop dangerouslySetInnerHTML={html(APP_CHAT)} />
-                        </div>
+                    <div className="reel__frame" data-reveal>
+                        <Shader variant={1} className="reel__bg" colors={["#05070b", "#1d3550", "#b8cde4"]} />
+                        <AgentLog />
                     </div>
+                </div>
+                <div className="cols">
+                    <span className="lbl">Focus</span>
+                    <p className="cols__text" data-reveal>
+                        We own the technical side from start to finish. We sit with your team, list every task done by hand and rank them by hours lost. Then we build the few that pay first, inside the tools you already use, and watch them once they run.
+                    </p>
+                    <span className="lbl">In numbers</span>
+                    <dl className="ledger">
+                        <div><dt>Founded</dt><dd>2019</dd></div>
+                        <div><dt>Offices</dt><dd>Texas · Pakistan</dd></div>
+                        <div><dt>Practices</dt><dd>{categories.length}</dd></div>
+                        <div><dt>Projects shown</dt><dd>{projectCount}</dd></div>
+                        <div><dt>Open roles</dt><dd>{jobs.length}</dd></div>
+                    </dl>
                 </div>
             </section>
 
-            {/* MOMENT 1: word-highlight. The one statement the page stands on. */}
-            <section className="section statement" id="approach" data-moment="word-highlight" aria-label="How we work">
-                <div className="wrap">
-                    <p className="t-label">How we work</p>
-                    <p className="mo-wh__text">We start with the hours your team loses to copying, sorting and reporting. Then we build <strong>the AI that takes that work over</strong>, connect it to the tools you already use and stay on to keep it accurate.</p>
+            {/* /03 WORK: one full screen per practice, stacked as you scroll. */}
+            <section className="work" id="work" aria-labelledby="work-h">
+                <div className="row-head row-head--pad">
+                    <Index n={3} />
+                    <Label as="h2">Work</Label>
+                    <span id="work-h" className="lbl">Projects by practice</span>
+                    <a className="lbl" href="/portfolio" data-scramble>All work ↗</a>
                 </div>
-            </section>
-
-            {/* SERVICES: a 2x2 of open cards, each with its own picture of the work. */}
-            <section className="section g2" id="services" aria-labelledby="services-h">
-                <div className="wrap">
-                    <div className="group">
-                        <div className="section-head section-head--row">
-                            <div><h2 id="services-h">What we build. <span className="muted">Four practices, one team from the audit to launch.</span></h2></div>
-                            <a className="link" href="/services">All services<Arrow /></a>
-                        </div>
-                        <div className="grid">
-                            <a className="card card--row card--open span-6" href="/services#ai">
-                                <h3>AI agents and automation</h3>
-                                <p>Agents that answer customers, sort mail, fill in records and hand off to a person when they are unsure.</p>
-                                <div className="panel"><div className="dg" data-diagram dangerouslySetInnerHTML={html(`<script type="application/json">${DG_AGENT}</script>`)} /></div>
-                            </a>
-                            <a className="card card--row card--open span-6" href="/services#software">
-                                <h3>Web and app development</h3>
-                                <p>Websites, portals and mobile apps in Next.js, Node and React, tested and deployed by the same engineers.</p>
-                                <div className="panel">
-                                    <div className="piece-term" aria-hidden="true">
-                                        <span><i>$</i> git push origin main</span>
-                                        <span className="ok">Preview ready: checkout-v2</span>
-                                        <span className="ok">96 tests passed</span>
-                                        <span className="ok">Deployed to production</span>
-                                        <span><i>$</i> <u className="caret" /></span>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <div className="group">
-                        <div className="grid">
-                            <a className="card card--row card--open span-6" href="/services#data">
-                                <h3>Data and analytics</h3>
-                                <p>Your sales, payments and customer data in one warehouse, with dashboards and forecasts your team reads every morning.</p>
-                                <div className="panel"><div className="dg" data-diagram dangerouslySetInnerHTML={html(`<script type="application/json">${DG_DATA}</script>`)} /></div>
-                            </a>
-                            <a className="card card--row card--open span-6" href="/services#marketing">
-                                <h3>Digital marketing</h3>
-                                <p>Search, paid social and content, measured against the leads and sales they bring in, not only the clicks.</p>
-                                <div className="panel">
-                                    <div className="piece-campaign" aria-hidden="true">
-                                        <div className="pc-head"><b>Spring launch</b><span className="pill-live">Live</span></div>
-                                        <div className="pc-ch"><BrandIcon id="google-analytics" /><span>Search</span><em>1,284 visits</em></div>
-                                        <div className="pc-ch"><BrandIcon id="hubspot" /><span>Email</span><em>212 leads</em></div>
-                                        <div className="pc-ch is-on"><BrandIcon id="shopify" /><span>Store</span><em>64 orders</em></div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* PROCESS: the dark band. Four steps from the audit to a system that runs on its own. */}
-            <section className="section ground-inverse" id="process" aria-labelledby="process-h" style={{ "--hm": 2 } as React.CSSProperties}>
-                <div className="wrap">
-                    <div className="grid process-head">
-                        <div className="span-6 stack-4">
-                            <h2 id="process-h">From audit to a running system. <span className="muted">Four steps, and you see working software after the third.</span></h2>
-                            <p><a className="link" href="/contact#audit">Start with the audit<Arrow /></a></p>
-                        </div>
-                        <div className="span-5 start-8 panel audit-panel" aria-hidden="true">
-                            <div className="audit-doc">
-                                <div className="audit-doc__head"><b>Audit plan</b><span>Draft</span></div>
-                                <span className="pc-label">Tasks ranked by hours lost</span>
-                                <ol>
-                                    <li><span>Sorting the support inbox</span><em>AI agent</em></li>
-                                    <li><span>Typing invoices into the ledger</span><em>Automation</em></li>
-                                    <li><span>The Monday sales report</span><em>Dashboard</em></li>
-                                </ol>
-                            </div>
-                        </div>
-                    </div>
-                    <ol className="grid steps-row">
-                        {steps.map((step) => (
-                            <li key={step.n} className="span-3 step">
-                                <span className="step__icon" aria-hidden="true"><img src={`/assets/icons/ui-${step.icon}.svg`} alt="" width={22} height={22} /></span>
-                                <span className="step__n">{step.n}</span>
-                                <h3>{step.title}</h3>
-                                <p>{step.text}</p>
-                            </li>
-                        ))}
-                    </ol>
-                </div>
-            </section>
-
-            {/* MOMENT 2: liquid-type. The tools headline ripples under the pointer; the marks stay still. */}
-            <section className="section statement" id="tools" aria-labelledby="tools-h">
-                <div className="wrap">
-                    <div data-moment="liquid-type">
-                        <h2 id="tools-h" className="mo-lt__type">Built on the models and clouds you already trust</h2>
-                    </div>
-                    <ul className="tool-wall" aria-label="Models, platforms and tools we build with">
-                        {tools.map(([id, name]) => (
-                            <li key={id}><BrandIcon id={id} /><span>{name}</span></li>
-                        ))}
-                    </ul>
-                </div>
-            </section>
-
-            {/* CAREERS: the open roles from the database. */}
-            <section className="section" id="careers" aria-labelledby="careers-h">
-                <div className="wrap">
-                    <div className="grid">
-                        <div className="span-5 stack-4">
-                            <h2 id="careers-h">Build it with us. <span className="muted">Engineers, designers and marketers, remote and in Texas.</span></h2>
-                            <p><a className="link" href="/careers">All open roles<Arrow /></a></p>
-                            <div className="panel tools-panel">
-                                <ul className="tool-row" aria-label="Tools our team works in">
-                                    {[["github", "GitHub"], ["figma", "Figma"], ["slack", "Slack"], ["notion", "Notion"], ["python", "Python"], ["nextjs", "Next.js"]].map(([id, name]) => (
-                                        <li key={id}><BrandIcon id={id} /><span>{name}</span></li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </div>
-                        <div className="span-6 start-7">
-                            {jobs.length > 0 ? (
-                                <ul className="row-list">
-                                    {jobs.map((job) => (
-                                        <li key={job.id}>
-                                            <a className="row-link" href={`/careers/${job.id}`}>
-                                                <span className="row-link__title">{job.title}</span>
-                                                <span className="row-link__meta">{job.location === job.job_mode ? job.location : `${job.location} · ${job.job_mode}`}</span>
-                                                <Arrow />
-                                            </a>
+                {practices.map((category, i) => {
+                    const look = practiceLook(category.name);
+                    const latest = category.projects[0];
+                    const thumbs = category.projects.flatMap((p) => p.images.slice(0, 1).map((img) => ({ img, title: p.title }))).slice(0, 6);
+                    return (
+                        <article key={category.id} className="panel" id={`work-${practiceKey(category.name)}`} aria-labelledby={`panel-${category.id}`}>
+                            <Shader variant={look.variant} className="panel__bg" />
+                            <h3 id={`panel-${category.id}`} className="panel__name">
+                                <span data-fit data-chars>{look.short}</span>
+                            </h3>
+                            {thumbs.length > 0 && (
+                                <ul className="thumbs" aria-label={`${category.name} projects`}>
+                                    {thumbs.map(({ img, title }) => (
+                                        <li key={img.id} className={isLegacyIcon(img.image) ? "is-icon" : ""}>
+                                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                                            <img src={getImageUrl(img.image)} alt={img.alt_text || title} loading="lazy" />
                                         </li>
                                     ))}
                                 </ul>
-                            ) : (
-                                <p className="t-lead muted">No open roles right now. Send us your CV through the contact form and we will keep it on file.</p>
                             )}
-                        </div>
+                            <div className="panel__meta">
+                                <div><span className="lbl dim">Practice</span><span className="lbl">{category.name}</span></div>
+                                <div><span className="lbl dim">Projects</span><span className="lbl">{category.projects.length}</span></div>
+                                <div><span className="lbl dim">Latest</span><span className="lbl">{latest ? latest.title : "Ask us for examples"}</span></div>
+                                <a className="lbl panel__link" href={`/projects/category/${category.id}`} data-scramble>See the work ↗</a>
+                                <span className="lbl panel__n">{String(i + 1).padStart(2, "0")}/{String(practices.length).padStart(2, "0")}</span>
+                            </div>
+                        </article>
+                    );
+                })}
+            </section>
+
+            {/* /04 SERVICES: the practices as one stack of giant words. */}
+            <section className="svc" id="services" aria-labelledby="services-h">
+                <Shader variant={5} className="svc__bg" />
+                <div className="row-head row-head--pad">
+                    <Label as="h2">Services</Label>
+                    <span id="services-h" className="lbl">Every layer of an AI project</span>
+                    <Index n={4} />
+                </div>
+                <ul className="svc__list">
+                    {services.map((s) => (
+                        <li key={s.word}>
+                            <a href={s.href}>
+                                <span className="svc__word" data-fit data-fit-max="17">{s.word}</span>
+                                <span className="svc__note lbl">{s.note}</span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
+            {/* /05 TEAM: who builds it, and the roles open now. */}
+            <section className="sec team" id="team" aria-labelledby="team-h">
+                <div className="row-head">
+                    <Index n={5} />
+                    <Label as="h2">The team</Label>
+                    <span className="lbl">Texas and Pakistan, one team</span>
+                </div>
+                <p id="team-h" className="statement" data-words>
+                    Engineers, designers and marketers in Spring, Texas and in Pakistan. We hand the work across two time zones each day, so fixes and releases keep moving while you sleep.
+                </p>
+                <figure className="crew" data-reveal>
+                    <div className="crew__photo">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/images/ceo.jpeg" alt="Saad Ather Ali, chief executive of Primeline IT Services" loading="lazy" />
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img className="crew__ghost" src="/images/ceo.jpeg" alt="" aria-hidden="true" loading="lazy" />
                     </div>
+                    <span className="lbl crew__tag crew__tag--a">Primeline</span>
+                    <span className="lbl crew__tag crew__tag--b">Saad Ather Ali<br /><span className="dim">Chief executive · AI strategy</span></span>
+                    <span className="lbl crew__tag crew__tag--c">Engineers<br />Designers<br />Marketers</span>
+                    <a className="lbl crew__tag crew__tag--d" href="/about" data-scramble>About the company ↗</a>
+                </figure>
+                <div className="roles">
+                    <div className="roles__head">
+                        <span className="lbl">Open roles</span>
+                        <a className="lbl" href="/careers" data-scramble>All roles ↗</a>
+                    </div>
+                    {jobs.length > 0 ? (
+                        <ul className="rows">
+                            {jobs.map((job) => (
+                                <li key={job.id}>
+                                    <a className="row" href={`/careers/${job.id}`}>
+                                        <span className="row__title">{job.title}</span>
+                                        <span className="lbl row__meta">{job.location === job.job_mode ? job.location : `${job.location} · ${job.job_mode}`}</span>
+                                        <Arrow />
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    ) : (
+                        <p className="empty">No open roles right now. Send your CV through the contact form and we will keep it on file.</p>
+                    )}
                 </div>
             </section>
         </>

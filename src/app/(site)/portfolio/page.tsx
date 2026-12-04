@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import prisma from "@/lib/prisma";
 import PageHero from "@/components/site/PageHero";
 import ProjectCard from "@/components/site/ProjectCard";
-import { Arrow } from "@/components/site/ui";
+import { Arrow, Index, practiceLook } from "@/components/site/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -23,42 +23,43 @@ export default async function PortfolioPage() {
     return (
         <>
             <PageHero
-                title="Work we have built for our clients"
+                label="Work"
+                title="Work we have built"
                 lead="AI systems, web and mobile apps, data platforms and marketing work. Each project below is grouped by the practice that built it."
-                primary={{ href: "/contact#audit", label: "Book a free audit" }}
-                secondary={{ href: "/services", label: "Our services" }}
                 facts={[
                     { label: "Projects shown", value: String(total) },
                     { label: "Practices", value: String(withWork.length || categories.length) },
                     { label: "Built by", value: "Texas and Pakistan" },
                 ]}
+                action={{ href: "/contact#audit", label: "Book a free audit" }}
+                variant={2}
             />
 
-            <section className="section flow" id="work" aria-labelledby="work-h">
-                <div className="wrap">
-                    <div className="section-head">
-                        <h2 id="work-h">Projects by practice. <span className="muted">Open any project to see it live.</span></h2>
-                    </div>
-                    {withWork.length === 0 && (
-                        <p className="empty-note">We are writing up our latest projects. Ask us for examples in your industry and we will send them.</p>
-                    )}
-                    {withWork.map((category) => (
-                        <div key={category.id} className="cat">
-                            <div className="cat__head">
-                                <div>
-                                    <h3>{category.name}</h3>
-                                    {category.description && <p className="muted">{category.description}</p>}
-                                </div>
-                                <a className="link" href={`/projects/category/${category.id}`}>All {category.name} work<Arrow /></a>
+            <section className="sec" id="work" aria-label="Projects by practice">
+                {withWork.length === 0 && (
+                    <p className="empty">We are writing up our latest projects. Ask us for examples in your industry and we will send them.</p>
+                )}
+                {withWork.map((category, i) => {
+                    const look = practiceLook(category.name);
+                    return (
+                        <div key={category.id} className="split">
+                            <div className="split__side">
+                                <Index n={i + 2} />
+                                <h2 className="lbl">{category.name}</h2>
+                                <span className="lbl dim">{category.projects.length === 1 ? "1 project" : `${category.projects.length} projects`}</span>
+                                <a className="more lbl" href={`/projects/category/${category.id}`} style={{ marginTop: 14, justifySelf: "start" }} data-scramble>All {look.short} work<Arrow /></a>
                             </div>
-                            <div className="grid">
-                                {category.projects.slice(0, 3).map((project) => (
-                                    <ProjectCard key={project.id} project={project} />
-                                ))}
+                            <div className="split__body">
+                                {category.description && <p className="big" data-words style={{ marginBottom: "clamp(40px, 7vh, 80px)" }}>{category.description}</p>}
+                                <div className="cards cards--2">
+                                    {category.projects.slice(0, 4).map((project, n) => (
+                                        <ProjectCard key={project.id} project={project} variant={look.variant} index={n} />
+                                    ))}
+                                </div>
                             </div>
                         </div>
-                    ))}
-                </div>
+                    );
+                })}
             </section>
         </>
     );

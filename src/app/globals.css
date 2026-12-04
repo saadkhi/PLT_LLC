@@ -2,20 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
-/* The admin panel's base styles. The public site does not load this file: it uses the design kit
-   in /public/assets with the same palette (cobalt ink on sand). */
+/* The admin panel's base styles. The public site does not load this file: it uses
+   src/app/(site)/brand.css with the same palette (ink and paper). */
 :root {
-  --background: #f7f2e8;
-  --foreground: #10204d;
-  --accent: #062b8a;
-  --font-host: "Host Grotesk";
+  --background: #f4f3ef;
+  --foreground: #0e1014;
+  --accent: #0b1420;
+  --font-host: "Inter Tight";
   --font-mono: "JetBrains Mono";
 }
 
 html { overflow-y: scroll; }
 
 body {
-  font-family: var(--font-host), "Host Grotesk", system-ui, sans-serif;
+  font-family: var(--font-host), "Inter Tight", system-ui, sans-serif;
   margin: 0;
   background: var(--background);
   color: var(--foreground);
@@ -25,14 +25,14 @@ body {
 
 * { box-sizing: border-box; }
 
-::selection { background: #062b8a; color: #f7f2e8; }
+::selection { background: #0e1014; color: #f4f3ef; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #cbbfaa; border-radius: 8px; }
-::-webkit-scrollbar-thumb:hover { background: #062b8a; }
+::-webkit-scrollbar-thumb { background: #c2c1ba; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #0e1014; }
 
 /* The page's one entrance: content settles in once on load (used by the admin layout). */
 @keyframes admin-enter {

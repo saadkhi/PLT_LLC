@@ -1,40 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
-import KitBoot from "@/components/site/KitBoot";
+import Motion from "@/components/site/Motion";
+import "./brand.css";
 
 /*
-  type: software (an AI and software studio selling its own build work)
-  deal: hero triptych, nav nav-cards, close close-word, footer footer-dark, rhythm dark-band,
-        buttons arrow, mark wordmark, ground sage, radius soft, palette cobalt-on-sand, type host
-  moments: word-highlight (home statement), liquid-type (home tools headline)
-  The kit lives in /public/assets as plain files; KitBoot loads its scripts after hydration.
+  The public site: black ground, one grotesk (Inter Tight) in giant caps and small labels,
+  WebGL grain grounds behind the big screens, film grain over everything, smooth scrolling.
+  Styles in ./brand.css; motion in components/site/Motion.tsx and Shader.tsx.
 */
-
-const PALETTE = `:root { --p-bg:#e6dbc7; --p-surface:#ddd0b9; --p-ink:#062b8a; --p-muted:#3253a4; --p-accent:#062b8a; --p-accent-ink:#e6dbc7; --p-action:#062b8a; --p-action-ink:#e6dbc7; --p-inv-bg:#062b8a; --p-inv-surface:#153a90; --p-inv-ink:#e6dbc7; --p-inv-muted:#aab0bc; --p-inv-accent:#e6dbc7; --p-inv-accent-ink:#062b8a; --p-inv-action:#e6dbc7; --p-inv-action-ink:#062b8a; --font-display:"Host Grotesk",system-ui,sans-serif; --font-text:"Host Grotesk",system-ui,sans-serif; --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; --display-weight:500; --display-tracking:-0.035em; --display-tracking-xl:-0.04em; }`;
-
-const HEAD_ENTER = "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)";
-const HEAD_MOMENTS = "document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)";
-
-const STYLES = [
-  "/assets/system.css",
-  "/assets/ui/cards.css",
-  "/assets/motion/motion.css",
-  "/assets/backgrounds/backgrounds.css",
-  "/assets/layout/layout.css",
-  "/assets/icons/icon.css",
-  "/assets/ui/base.css",
-  "/assets/ui/window/fragment.css",
-  "/assets/ui/chat/fragment.css",
-  "/assets/diagrams/diagram.css",
-  "/site.css",
-];
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#e6dbc7",
+  themeColor: "#050608",
 };
 
 export const metadata: Metadata = {
@@ -51,43 +31,32 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   icons: { icon: "/favicon.svg" },
-  other: { "site-kind": "software", "page-type": "software" },
 };
 
 export default function SiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      data-type="software"
-      data-radius="soft"
-      data-ground="sage"
-      data-buttons="arrow"
-      data-motion=""
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..900&display=swap"
         />
-        {STYLES.map((href) => (
-          <link key={href} rel="stylesheet" href={href} />
-        ))}
-        <style dangerouslySetInnerHTML={{ __html: PALETTE }} />
-        <script dangerouslySetInnerHTML={{ __html: HEAD_ENTER }} />
-        <script dangerouslySetInnerHTML={{ __html: HEAD_MOMENTS }} />
-        <script src="/assets/backgrounds/backgrounds.js" />
-        <link rel="modulepreload" href="/assets/system.js" />
-        <link rel="modulepreload" href="/assets/moments/moments.js" />
-        <link rel="modulepreload" href="/assets/moments/lib.js" />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body className="bg-paper" suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        <svg className="defs" aria-hidden="true" focusable="false">
+          <filter id="rough" x="-2%" y="-10%" width="104%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="4" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
         <SiteNav />
         <main id="top">{children}</main>
         <SiteFooter />
-        <KitBoot />
+        <div className="grain" aria-hidden="true" />
+        <Motion />
       </body>
     </html>
   );

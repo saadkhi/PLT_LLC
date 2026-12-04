@@ -2,7 +2,8 @@ import React from "react";
 import type { Metadata } from "next";
 import prisma from "@/lib/prisma";
 import PageHero from "@/components/site/PageHero";
-import { Arrow, slug } from "@/components/site/ui";
+import Shader from "@/components/site/Shader";
+import { Arrow, Index, Label, practiceKey, practiceLook, slug } from "@/components/site/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -10,16 +11,6 @@ export const metadata: Metadata = {
     title: "Services: AI, software, data and marketing | Primeline IT Services",
     description: "AI agents and automation, web and app development, data and analytics, digital marketing, cybersecurity and e-commerce, built and run by one team.",
 };
-
-/** The nav's service links point at these anchors; a category takes the first one its name matches. */
-function anchorFor(name: string) {
-    const n = name.toLowerCase();
-    if (/\bai\b|artificial|automation|machine/.test(n)) return "ai";
-    if (/web|app|software|development/.test(n)) return "software";
-    if (/data|analytic/.test(n)) return "data";
-    if (/marketing|seo|social/.test(n)) return "marketing";
-    return slug(name);
-}
 
 const approach = [
     { title: "Ideas from your own data", text: "We start from what your records show, not from a template, so the first build targets the work that costs the most." },
@@ -30,6 +21,8 @@ const approach = [
     { title: "Looked after afterwards", text: "We monitor, fix and improve what we built, and report what changed each month." },
 ];
 
+const stack = ["OpenAI", "Claude", "Hugging Face", "LangChain", "Python", "Next.js", "Node.js", "React", "AWS", "Google Cloud", "Azure", "Vercel", "PostgreSQL", "MongoDB", "Shopify", "HubSpot", "Salesforce", "Slack", "Zapier", "n8n"];
+
 export default async function ServicesPage() {
     const categories = await prisma.category.findMany({ orderBy: { id: "asc" }, include: { _count: { select: { projects: true } } } });
     const seen = new Set<string>();
@@ -37,39 +30,42 @@ export default async function ServicesPage() {
     return (
         <>
             <PageHero
-                title="AI, software, data and marketing, from one team"
+                label="Services"
+                title="Every layer of an AI project"
                 lead="We plan, build and run the systems behind your business: agents that take over routine work, the apps your customers use, the data that shows what is working and the marketing that brings people in."
-                primary={{ href: "/contact#audit", label: "Book a free audit" }}
-                secondary={{ href: "/portfolio", label: "See our work" }}
                 facts={[
                     { label: "Practices", value: `${Math.max(categories.length, 4)} under one roof` },
                     { label: "First step", value: "A free audit" },
                     { label: "Stack", value: "Python, Next.js, Node" },
                     { label: "Clouds", value: "AWS, Google Cloud, Azure" },
                 ]}
+                action={{ href: "/contact#audit", label: "Book a free audit" }}
             />
 
-            <section className="section flow" id="practices" aria-labelledby="practices-h">
-                <div className="wrap">
-                    <div className="section-head">
-                        <h2 id="practices-h">Our practices. <span className="muted">Each one has its own engineers and links to the work it has shipped.</span></h2>
-                    </div>
-                    {categories.length === 0 && <p className="empty-note">Our services are being updated. Write to us and we will tell you how we can help.</p>}
-                    {categories.map((category) => {
-                        let id = anchorFor(category.name);
+            <section className="sec" id="practices" aria-labelledby="practices-h">
+                <div className="row-head">
+                    <Index n={2} />
+                    <Label as="h2">Practices</Label>
+                    <span id="practices-h" className="lbl">Each with its own engineers and shipped work</span>
+                </div>
+                <div style={{ marginTop: "clamp(48px, 8vh, 96px)" }}>
+                    {categories.length === 0 && <p className="empty">Our services are being updated. Write to us and we will tell you how we can help.</p>}
+                    {categories.map((category, i) => {
+                        let id = practiceKey(category.name);
                         if (seen.has(id)) id = slug(category.name);
                         seen.add(id);
+                        const look = practiceLook(category.name);
                         return (
-                            <article key={category.id} className="service-row" id={id}>
+                            <article key={category.id} className="prac" id={id} data-reveal>
+                                <span className="lbl prac__n">/{String(i + 1).padStart(2, "0")}</span>
                                 <h2>{category.name}</h2>
-                                <div>
-                                    <p className="t-lead">{category.description || "Ask us about this practice and the projects we have shipped in it."}</p>
-                                    <p className="meta-row">
-                                        <span>{category._count.projects === 1 ? "1 project" : `${category._count.projects} projects`} in our portfolio</span>
-                                    </p>
-                                    <p>
-                                        <a className="link" href={`/projects/category/${category.id}`}>See the work<Arrow /></a>
-                                    </p>
+                                <div className="prac__body">
+                                    <p>{category.description || "Ask us about this practice and the projects we have shipped in it."}</p>
+                                    <span className="lbl">{category._count.projects === 1 ? "1 project" : `${category._count.projects} projects`} in our portfolio</span>
+                                    <a className="more lbl" href={`/projects/category/${category.id}`} data-scramble>See the work<Arrow /></a>
+                                </div>
+                                <div className="prac__vis">
+                                    <Shader variant={look.variant} />
                                 </div>
                             </article>
                         );
@@ -77,18 +73,43 @@ export default async function ServicesPage() {
                 </div>
             </section>
 
-            <section className="section" id="approach" aria-labelledby="approach-h">
-                <div className="wrap">
-                    <div className="section-head">
-                        <h2 id="approach-h">How every project runs. <span className="muted">The same six habits, whatever we build.</span></h2>
+            <section className="sec" id="approach" aria-labelledby="approach-h">
+                <div className="split">
+                    <div className="split__side">
+                        <Index n={3} />
+                        <Label as="h2">How we work</Label>
                     </div>
-                    <div className="grid">
-                        {approach.map((item) => (
-                            <article key={item.title} className="card card--row span-4 m-nolift">
-                                <h3>{item.title}</h3>
-                                <p>{item.text}</p>
-                            </article>
-                        ))}
+                    <div className="split__body">
+                        <p id="approach-h" className="big" data-words>The same six habits on every project, whatever we build and whoever it is for.</p>
+                    </div>
+                </div>
+                <ol className="steps" style={{ marginTop: "clamp(56px, 9vh, 110px)" }}>
+                    {approach.map((item, i) => (
+                        <li key={item.title} data-reveal>
+                            <span className="lbl dim">{String(i + 1).padStart(2, "0")}</span>
+                            <h3>{item.title}</h3>
+                            <p>{item.text}</p>
+                        </li>
+                    ))}
+                </ol>
+            </section>
+
+            <section className="sec" id="stack" aria-labelledby="stack-h">
+                <div className="split">
+                    <div className="split__side">
+                        <Index n={4} />
+                        <Label as="h2">Built with</Label>
+                    </div>
+                    <div className="split__body">
+                        <p id="stack-h" className="big" data-words>The models, clouds and tools you already trust.</p>
+                        <dl className="ledger" style={{ marginTop: 48, gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", columnGap: "var(--gap)" }}>
+                            {stack.map((name, i) => (
+                                <div key={name}>
+                                    <dt>{name}</dt>
+                                    <dd className="dim">{String(i + 1).padStart(2, "0")}</dd>
+                                </div>
+                            ))}
+                        </dl>
                     </div>
                 </div>
             </section>

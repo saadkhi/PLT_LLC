@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import PageHero from "@/components/site/PageHero";
-import { Arrow } from "@/components/site/ui";
+import { Arrow, Index, Label } from "@/components/site/ui";
 
 export const metadata: Metadata = {
     title: "About Primeline IT Services: the team and our story",
@@ -29,46 +29,55 @@ export default function AboutPage() {
     return (
         <>
             <PageHero
+                label="Company"
                 title="The team behind Primeline"
                 lead="We started in Spring, Texas in 2019. Today our engineers in the United States and Pakistan build AI, software, data and marketing systems for growing companies."
-                primary={{ href: "/contact#audit", label: "Book a free audit" }}
-                secondary={{ href: "/careers", label: "Join the team" }}
                 facts={[
                     { label: "Founded", value: "2019" },
                     { label: "Head office", value: "Spring, Texas" },
                     { label: "Delivery team", value: "Pakistan, since 2021" },
                     { label: "AI practice", value: "Since 2023" },
                 ]}
+                action={{ href: "/careers", label: "Join the team" }}
             />
 
-            <section className="section" id="leadership" aria-labelledby="leadership-h">
-                <div className="wrap grid grid--middle">
-                    <div className="span-5">
-                        <div className="portrait">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src="/images/ceo.jpeg" alt="Saad Ather Ali, chief executive of Primeline IT Services" loading="lazy" data-source="client" data-subject="the chief executive" />
-                        </div>
+            <section className="sec" id="leadership" aria-labelledby="leadership-h">
+                <div className="split">
+                    <div className="split__side">
+                        <Index n={2} />
+                        <Label as="h2">Leadership</Label>
                     </div>
-                    <div className="span-6 start-7 stack-4">
-                        <h2 id="leadership-h">Saad Ather Ali <span className="muted">Chief executive officer</span></h2>
-                        <p className="t-lead">Saad leads the company and its AI strategy. His focus is steady delivery and long-term work with each client, from the first audit to the systems we keep running.</p>
-                        <div className="btn-row">
-                            <a className="btn btn--secondary" href="https://www.linkedin.com/in/saadali5/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                            <a className="btn btn--secondary" href="https://github.com/saadkhi" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <div className="split__body">
+                        <div className="cards cards--2" style={{ alignItems: "end" }}>
+                            <div className="portrait" data-reveal>
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src="/images/ceo.jpeg" alt="Saad Ather Ali, chief executive of Primeline IT Services" loading="lazy" />
+                            </div>
+                            <div style={{ display: "grid", gap: 20 }} data-reveal>
+                                <span className="lbl dim">Chief executive officer</span>
+                                <h3 id="leadership-h" className="big">Saad Ather Ali</h3>
+                                <p className="body-l">Saad leads the company and its AI strategy. His focus is steady delivery and long-term work with each client, from the first audit to the systems we keep running.</p>
+                                <div style={{ display: "flex", gap: 24 }}>
+                                    <a className="more lbl" href="https://www.linkedin.com/in/saadali5/" target="_blank" rel="noopener noreferrer" data-scramble>LinkedIn<Arrow /></a>
+                                    <a className="more lbl" href="https://github.com/saadkhi" target="_blank" rel="noopener noreferrer" data-scramble>GitHub<Arrow /></a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <section className="section" id="story" aria-labelledby="story-h">
-                <div className="wrap">
-                    <div className="grid">
-                        <div className="span-4">
-                            <h2 id="story-h">Our story. <span className="muted">Since 2019, two offices, one team.</span></h2>
-                        </div>
-                        <ol className="span-7 start-6 row-list timeline">
+            <section className="sec" id="story" aria-labelledby="story-h">
+                <div className="split">
+                    <div className="split__side">
+                        <Index n={3} />
+                        <Label as="h2">Our story</Label>
+                    </div>
+                    <div className="split__body">
+                        <p id="story-h" className="big" data-words>Since 2019, two offices and one team, from the first web platforms to a practice of its own for AI.</p>
+                        <ol className="timeline" style={{ marginTop: "clamp(48px, 8vh, 96px)" }}>
                             {milestones.map((m) => (
-                                <li key={m.year} className="timeline__row">
+                                <li key={m.year} data-reveal>
                                     <span className="timeline__year">{m.year}</span>
                                     <div>
                                         <h3>{m.title}</h3>
@@ -81,22 +90,25 @@ export default function AboutPage() {
                 </div>
             </section>
 
-            <section className="section ground-inverse" id="values" aria-labelledby="values-h">
-                <div className="wrap">
-                    <div className="section-head section-head--row">
-                        <div><h2 id="values-h">What we hold to. <span className="muted">Six rules for every project we take on.</span></h2></div>
-                        <a className="link" href="/careers">See open roles<Arrow /></a>
+            <section className="sec" id="values" aria-labelledby="values-h">
+                <div className="split">
+                    <div className="split__side">
+                        <Index n={4} />
+                        <Label as="h2">What we hold to</Label>
                     </div>
-                    <ol className="grid steps-row">
-                        {values.map((v, i) => (
-                            <li key={v.title} className="span-4 step">
-                                <span className="step__n">{String(i + 1).padStart(2, "0")}</span>
-                                <h3>{v.title}</h3>
-                                <p>{v.text}</p>
-                            </li>
-                        ))}
-                    </ol>
+                    <div className="split__body">
+                        <p id="values-h" className="big" data-words>Six rules for every project we take on.</p>
+                    </div>
                 </div>
+                <ol className="steps" style={{ marginTop: "clamp(56px, 9vh, 110px)" }}>
+                    {values.map((v, i) => (
+                        <li key={v.title} data-reveal>
+                            <span className="lbl dim">{String(i + 1).padStart(2, "0")}</span>
+                            <h3>{v.title}</h3>
+                            <p>{v.text}</p>
+                        </li>
+                    ))}
+                </ol>
             </section>
         </>
     );

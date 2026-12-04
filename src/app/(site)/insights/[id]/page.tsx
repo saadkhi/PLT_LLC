@@ -2,8 +2,9 @@ import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import prisma from "@/lib/prisma";
+import PageHero from "@/components/site/PageHero";
 import { getImageUrl } from "@/lib/utils";
-import { Arrow, formatDate } from "@/components/site/ui";
+import { Arrow, formatDate, isLegacyIcon } from "@/components/site/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -24,38 +25,38 @@ export default async function InsightDetailPage({ params }: { params: Promise<{ 
     const insight = await getInsight((await params).id);
     if (!insight) notFound();
 
-    const image = insight.image;
-    const legacyIcon = image && !image.startsWith("/") && !image.startsWith("http") && !image.startsWith("data:");
-
     return (
         <>
-            <section className="hero hero--statement page-hero article-hero" data-enter aria-labelledby="hero-h">
-                <div className="wrap">
-                    <div className="hero-text hero__in">
-                        <div>
-                            <p className="meta-row"><a className="link" href="/insights">All insights</a><span>{formatDate(insight.created_at)}</span></p>
-                            <h1 id="hero-h">{insight.title}</h1>
-                        </div>
-                        {image && (
-                            <div className={`article-media${legacyIcon ? " tile__media--icon" : ""}`}>
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={getImageUrl(image)} alt={insight.title} data-source="client" data-subject={insight.title} />
-                            </div>
-                        )}
-                    </div>
-                </div>
-            </section>
+            <PageHero
+                label="Insight"
+                back={{ href: "/insights", label: "All insights" }}
+                title={insight.title}
+                facts={[
+                    { label: "Published", value: formatDate(insight.created_at) },
+                    { label: "Written by", value: "Primeline engineers" },
+                ]}
+                variant={1}
+            />
 
-            <section className="section flow" id="article" aria-label="Article">
-                <div className="wrap">
-                    <div className="prose">
-                        {insight.description.split(/\n{2,}/).map((paragraph, i) => (
-                            <p key={i}>{paragraph}</p>
-                        ))}
+            <section className="sec" id="article" aria-label="Article">
+                {insight.image && (
+                    <div className={`article-media${isLegacyIcon(insight.image) ? " is-icon" : ""}`} data-reveal>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={getImageUrl(insight.image)} alt={insight.title} />
                     </div>
-                    <div className="btn-row article-foot">
-                        <a className="btn btn--primary" href="/contact#audit">Book a free audit<Arrow /></a>
-                        <a className="btn btn--secondary" href="/insights">More insights</a>
+                )}
+                <div className="split">
+                    <div className="split__side"><span className="lbl dim">{formatDate(insight.created_at)}</span></div>
+                    <div className="split__body">
+                        <div className="prose">
+                            {insight.description.split(/\n{2,}/).map((paragraph, i) => (
+                                <p key={i}>{paragraph}</p>
+                            ))}
+                        </div>
+                        <div style={{ display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap", marginTop: "clamp(48px, 8vh, 96px)" }}>
+                            <a className="cta" href="/contact#audit">Book a free audit<Arrow /></a>
+                            <a className="more lbl" href="/insights" data-scramble>More insights<Arrow /></a>
+                        </div>
                     </div>
                 </div>
             </section>

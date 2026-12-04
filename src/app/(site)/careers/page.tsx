@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import prisma from "@/lib/prisma";
 import PageHero from "@/components/site/PageHero";
-import { Arrow, formatDate } from "@/components/site/ui";
+import { Arrow, Index, Label, formatDate } from "@/components/site/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -18,47 +18,49 @@ export default async function CareersPage() {
     return (
         <>
             <PageHero
-                title="Build AI and software with us"
+                label="Careers"
+                title="Build it with us"
                 lead="We hire engineers, designers and marketers who like shipping real work for real clients. Apply online in a few minutes, with a link to your CV."
-                primary={{ href: "#roles", label: "See open roles" }}
-                secondary={{ href: "/about", label: "About the team" }}
                 facts={[
                     { label: "Open roles", value: String(jobs.length) },
                     { label: "Remote roles", value: String(remote) },
                     { label: "Hours", value: "Flexible" },
                     { label: "Offices", value: "Texas and Pakistan" },
                 ]}
+                action={{ href: "#roles", label: "See open roles" }}
+                variant={2}
             />
 
-            <section className="section flow" id="roles" aria-labelledby="roles-h">
-                <div className="wrap">
-                    <div className="grid">
-                        <div className="span-4 stack-4">
-                            <h2 id="roles-h">Open roles. <span className="muted">Newest first.</span></h2>
-                            <p className="muted">Nothing that fits? Send your CV through the contact form and we will keep it on file.</p>
-                            <p><a className="link" href="/contact">Contact us<Arrow /></a></p>
-                        </div>
-                        <div className="span-7 start-6">
-                            {jobs.length === 0 ? (
-                                <p className="empty-note">No open roles right now. New roles are posted here first.</p>
-                            ) : (
-                                <ul className="row-list">
-                                    {jobs.map((job) => (
-                                        <li key={job.id}>
-                                            <a className="row-link" href={`/careers/${job.id}`}>
-                                                <span>
-                                                    <span className="row-link__title">{job.title}</span>
-                                                    <span className="row-link__sub">{job.about_role}</span>
-                                                </span>
-                                                <span className="row-link__meta">{job.location === job.job_mode ? job.location : `${job.location} · ${job.job_mode}`}<br />Posted {formatDate(job.posted_at)}</span>
-                                                <Arrow />
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
-                        </div>
-                    </div>
+            <section className="sec" id="roles" aria-labelledby="roles-h">
+                <div className="row-head">
+                    <Index n={2} />
+                    <Label as="h2">Open roles</Label>
+                    <span id="roles-h" className="lbl">Newest first</span>
+                    <a className="lbl" href="/contact" data-scramble>Send your CV ↗</a>
+                </div>
+                <div style={{ marginTop: "clamp(48px, 8vh, 96px)" }}>
+                    {jobs.length === 0 ? (
+                        <p className="empty">No open roles right now. New roles are posted here first. Send your CV through the contact form and we will keep it on file.</p>
+                    ) : (
+                        <ul className="rows">
+                            {jobs.map((job) => (
+                                <li key={job.id}>
+                                    <a className="row" href={`/careers/${job.id}`}>
+                                        <span>
+                                            <span className="row__title">{job.title}</span>
+                                            <span className="row__sub clamp-3">{job.about_role}</span>
+                                        </span>
+                                        <span className="lbl row__meta">
+                                            {job.location === job.job_mode ? job.location : `${job.location} · ${job.job_mode}`}
+                                            <br />
+                                            Posted {formatDate(job.posted_at)}
+                                        </span>
+                                        <Arrow />
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                 </div>
             </section>
         </>

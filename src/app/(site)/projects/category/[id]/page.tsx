@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import prisma from "@/lib/prisma";
 import PageHero from "@/components/site/PageHero";
 import ProjectCard from "@/components/site/ProjectCard";
+import { Index, Label, practiceLook } from "@/components/site/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -26,30 +27,35 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function ProjectCategoryPage({ params }: { params: Promise<{ id: string }> }) {
     const category = await getCategory((await params).id);
     if (!category) notFound();
+    const look = practiceLook(category.name);
 
     return (
         <>
             <PageHero
-                title={`${category.name} projects`}
+                label={category.name}
+                back={{ href: "/portfolio", label: "All work" }}
+                title={look.short}
                 lead={category.description || `Projects our ${category.name} team has built and shipped for clients.`}
-                primary={{ href: "/contact#audit", label: "Book a free audit" }}
-                secondary={{ href: "/portfolio", label: "All work" }}
                 facts={[
                     { label: "Projects", value: String(category.projects.length) },
                     { label: "Practice", value: category.name },
                 ]}
+                action={{ href: "/contact#audit", label: "Book a free audit" }}
+                variant={look.variant}
             />
-            <section className="section flow" id="projects" aria-labelledby="projects-h">
-                <div className="wrap">
-                    <div className="section-head">
-                        <h2 id="projects-h">Every {category.name} project. <span className="muted">Newest first.</span></h2>
-                    </div>
+            <section className="sec" id="projects" aria-labelledby="projects-h">
+                <div className="row-head">
+                    <Index n={2} />
+                    <Label as="h2">Projects</Label>
+                    <span id="projects-h" className="lbl">Every {category.name} project, newest first</span>
+                </div>
+                <div style={{ marginTop: "clamp(48px, 8vh, 96px)" }}>
                     {category.projects.length === 0 ? (
-                        <p className="empty-note">No projects published in this practice yet. Ask us for examples and we will send them.</p>
+                        <p className="empty">No projects published in this practice yet. Ask us for examples and we will send them.</p>
                     ) : (
-                        <div className="grid">
-                            {category.projects.map((project) => (
-                                <ProjectCard key={project.id} project={project} className="span-6" />
+                        <div className="cards">
+                            {category.projects.map((project, n) => (
+                                <ProjectCard key={project.id} project={project} variant={look.variant} index={n} />
                             ))}
                         </div>
                     )}

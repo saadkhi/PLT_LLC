@@ -1,17 +1,17 @@
 import React from "react";
 import { getImageUrl } from "@/lib/utils";
+import { isLegacyIcon } from "./ui";
 
 /**
- * An image from the CMS. Uploaded photographs fill their frame; the older bundled icon PNGs
- * (bare file names such as "AI.png") sit centred on the panel at a smaller size.
+ * An image from the CMS in a dark frame. Uploaded photographs fill it in greyscale and take their
+ * colour on hover; the older bundled clip-art PNGs sit small in the middle of a lit ground.
  */
 export default function MediaImage({ src, alt, className = "" }: { src?: string | null; alt: string; className?: string }) {
     if (!src) return null;
-    const legacyIcon = !src.startsWith("/") && !src.startsWith("http") && !src.startsWith("data:");
     return (
-        <div className={`tile__media${legacyIcon ? " tile__media--icon" : ""} ${className}`.trim()}>
+        <div className={`card__media${isLegacyIcon(src) ? " is-icon" : ""} ${className}`.trim()}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={getImageUrl(src)} alt={alt} loading="lazy" data-source="client" data-subject={alt} />
+            <img src={getImageUrl(src)} alt={alt} loading="lazy" />
         </div>
     );
 }

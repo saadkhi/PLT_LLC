@@ -1,51 +1,60 @@
 import React from "react";
-import { Arrow } from "./ui";
+import Shader from "./Shader";
+import { Arrow, Index, Label } from "./ui";
 
-type Fact = { label: string; value: React.ReactNode };
-type Action = { href: string; label: string };
+type Fact = { label: string; value: string };
 
 /**
- * The inner pages' hero: the statement hero from the kit (h1 at the top, the facts docked at the
- * foot), alone on the first screen and entering once on load.
+ * An inner page's first screen: the label row on top, the title in giant type on the light
+ * beam, then the facts and the action along the bottom edge.
  */
 export default function PageHero({
+    label,
     title,
     lead,
-    primary,
-    secondary,
     facts = [],
-    children,
+    action,
+    variant = 0,
+    back,
 }: {
-    title: React.ReactNode;
-    lead?: React.ReactNode;
-    primary?: Action;
-    secondary?: Action;
+    label: string;
+    title: string;
+    lead?: string;
     facts?: Fact[];
-    children?: React.ReactNode;
+    action?: { href: string; label: string };
+    variant?: number;
+    back?: { href: string; label: string };
 }) {
     return (
-        <section className="hero hero--statement page-hero" data-enter aria-labelledby="hero-h">
-            <div className="wrap">
-                <div className="hero-text hero__in">
-                    <div>
-                        <h1 id="hero-h">{title}</h1>
-                        {lead && <p className="hero__lead">{lead}</p>}
-                        {(primary || secondary) && (
-                            <div className="btn-row">
-                                {primary && <a className="btn btn--primary" href={primary.href}>{primary.label}<Arrow /></a>}
-                                {secondary && <a className="btn btn--secondary" href={secondary.href}>{secondary.label}</a>}
-                            </div>
-                        )}
-                        {children}
-                    </div>
-                    {facts.length > 0 && (
-                        <dl className="hero__facts">
-                            {facts.map((fact) => (
-                                <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
-                            ))}
-                        </dl>
-                    )}
-                </div>
+        <section className="phero" aria-labelledby="hero-h">
+            <Shader variant={variant} className="phero__bg" />
+            <div className="phero__top">
+                <Index n={1} />
+                {back ? (
+                    <a className="lbl" href={back.href} data-scramble>← {back.label}</a>
+                ) : (
+                    <Label>{label}</Label>
+                )}
+                {lead && <p className="phero__lead" data-reveal>{lead}</p>}
+            </div>
+            <h1 id="hero-h" className="phero__title" data-chars>
+                {title}
+            </h1>
+            <div className="phero__foot">
+                <dl className="facts">
+                    {facts.map((f) => (
+                        <div key={f.label}>
+                            <dt className="lbl">{f.label}</dt>
+                            <dd className="lbl">{f.value}</dd>
+                        </div>
+                    ))}
+                </dl>
+                {action && (
+                    <a className="cta" href={action.href}>
+                        {action.label}
+                        <Arrow />
+                    </a>
+                )}
             </div>
         </section>
     );
