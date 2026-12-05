@@ -11,7 +11,8 @@ import { useEffect, useRef } from "react";
  *   3  contour lines over a moving surface (data and analytics)
  *   4  rings spreading from a source (marketing)
  *   5  a low, dim beam (services, footer)
- * The context starts only when the canvas nears the viewport and stops drawing off screen.
+ * The context starts only when the canvas nears the viewport, fades in on its first frame, and
+ * stops drawing off screen or while a later panel covers it ([data-covered], set by Motion).
  */
 const FRAG = `
 precision highp float;
@@ -99,9 +100,9 @@ void main(){
     L = rings * 1.4 + beam(uv, 0.2) * 0.2;
   }
 
-  float mesh = 0.86 + 0.14 * sin(gl_FragCoord.x * 1.9) * sin(gl_FragCoord.y * 1.9);
-  float grain = h(gl_FragCoord.xy + fract(t * 7.0) * 100.0);
-  L = L * mesh + (grain - 0.5) * 0.16;
+  // A fixed, fine grain: it never changes from frame to frame, so the ground moves without shimmer.
+  float grain = h(floor(gl_FragCoord.xy));
+  L += (grain - 0.5) * 0.05;
   vec3 col = mix(c0, c1, smoothstep(0.0, 0.55, L));
   col = mix(col, c2, smoothstep(0.5, 1.15, L));
   float vig = smoothstep(1.25, 0.25, length(uv - 0.5));
@@ -163,10 +164,11 @@ export default function Shader({
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         };
 
+        const covered = () => Boolean(canvas.closest("[data-covered]"));
         const loop = () => {
             raf = 0;
             if (!visible) return;
-            draw();
+            if (!covered()) draw();
             raf = requestAnimationFrame(loop);
         };
 
@@ -208,7 +210,7 @@ export default function Shader({
             gl.uniform3fv(gl.getUniformLocation(prog, "c2"), hex(k2));
             size();
             draw();
-            canvas.dataset.ready = "1";
+            requestAnimationFrame(() => (canvas.dataset.ready = "1"));
         };
 
         const io = new IntersectionObserver(
@@ -221,9 +223,10 @@ export default function Shader({
         );
         io.observe(canvas);
 
+        // Resizing clears the canvas, so draw again at once rather than show an empty frame.
         const ro = new ResizeObserver(() => {
             size();
-            if (still) draw();
+            draw();
         });
         ro.observe(canvas);
 

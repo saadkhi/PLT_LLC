@@ -22,20 +22,22 @@ const TAG: Record<string, string> = { in: "IN", run: "RUN", ok: "OK", out: "OUT"
 
 export default function AgentLog() {
     const box = useRef<HTMLDivElement>(null);
-    const [lines, setLines] = useState<Array<{ who: string; text: string }>>([]);
+    // Each line keeps one id for its life, so only the new line animates in and the rest stay put.
+    const [lines, setLines] = useState<Array<{ id: number; who: string; text: string }>>([]);
     const [typing, setTyping] = useState({ who: "in", text: "" });
 
     useEffect(() => {
         const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (still) {
-            setLines(SCRIPT);
+            setLines(SCRIPT.map((l, id) => ({ ...l, id })));
             return;
         }
         let visible = false;
         let line = 0;
         let ch = 0;
         let timer = 0;
-        let done: Array<{ who: string; text: string }> = [];
+        let done: Array<{ id: number; who: string; text: string }> = [];
+        let nextId = 0;
 
         const tick = () => {
             timer = 0;
@@ -47,7 +49,7 @@ export default function AgentLog() {
                 timer = window.setTimeout(tick, 22);
                 return;
             }
-            done = [...done, cur].slice(-7);
+            done = [...done, { ...cur, id: nextId++ }].slice(-7);
             setLines(done);
             setTyping({ who: "in", text: "" });
             ch = 0;
@@ -82,8 +84,8 @@ export default function AgentLog() {
                 <span className="agent-log__live">Live</span>
             </div>
             <ol>
-                {lines.map((l, i) => (
-                    <li key={`${i}-${l.text}`} className={`is-${l.who}`}>
+                {lines.map((l) => (
+                    <li key={l.id} className={`is-${l.who}`}>
                         <b>{TAG[l.who]}</b>
                         <span>{l.text}</span>
                     </li>

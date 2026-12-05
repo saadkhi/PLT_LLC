@@ -1,12 +1,24 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import Motion from "@/components/site/Motion";
 import "./brand.css";
 
+/* Inter Tight, served from this site with a size-matched fallback, so text never swaps or jumps. */
+const interTight = localFont({
+  src: "../../../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  variable: "--font-inter-tight",
+  fallback: ["Helvetica Neue", "Arial", "system-ui", "sans-serif"],
+  adjustFontFallback: "Arial",
+});
+
 /*
   The public site: black ground, one grotesk (Inter Tight) in giant caps and small labels,
-  WebGL grain grounds behind the big screens, film grain over everything, smooth scrolling.
+  WebGL grounds behind the big screens, film grain over everything, smooth scrolling.
   Styles in ./brand.css; motion in components/site/Motion.tsx and Shader.tsx.
 */
 
@@ -35,23 +47,11 @@ export const metadata: Metadata = {
 
 export default function SiteLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={interTight.variable} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..900&display=swap"
-        />
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body suppressHydrationWarning>
-        <svg className="defs" aria-hidden="true" focusable="false">
-          <filter id="rough" x="-2%" y="-10%" width="104%" height="120%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="4" result="n" />
-            <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </svg>
         <SiteNav />
         <main id="top">{children}</main>
         <SiteFooter />

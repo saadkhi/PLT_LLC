@@ -138,9 +138,10 @@ export default async function Home() {
             <section className="svc" id="services" aria-labelledby="services-h">
                 <Shader variant={5} className="svc__bg" />
                 <div className="row-head row-head--pad">
+                    <Index n={4} />
                     <Label as="h2">Services</Label>
                     <span id="services-h" className="lbl">Every layer of an AI project</span>
-                    <Index n={4} />
+                    <a className="lbl" href="/services" data-scramble>All services ↗</a>
                 </div>
                 <ul className="svc__list">
                     {services.map((s) => (

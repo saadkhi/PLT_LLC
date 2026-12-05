@@ -14,18 +14,38 @@ import Lenis from "lenis";
  * - [data-menu]: the full-screen menu on small screens
  * Everything is skipped or shortened under prefers-reduced-motion.
  */
-const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>_#*+=";
+const GLYPHS = "ABCDEFGHKMNOPRSUVXYZ0123456789";
 
 function fit(el: HTMLElement) {
     const max = Number(el.dataset.fitMax || 0);
-    el.style.fontSize = "100px";
     const box = el.parentElement?.clientWidth || el.clientWidth;
+    // Measure only when the line's width changed; refitting the same width would only flicker.
+    const key = `${box}:${window.innerWidth}`;
+    if (el.dataset.fitKey === key) return;
+    el.style.fontSize = "100px";
     const lines = el.querySelectorAll<HTMLElement>("[data-line]");
     const widest = lines.length ? Math.max(...Array.from(lines, (l) => l.scrollWidth)) : el.scrollWidth;
     if (!widest) return;
     let size = (100 * box) / widest;
     if (max) size = Math.min(size, (max * window.innerWidth) / 100);
     el.style.fontSize = `${Math.floor(size * 100) / 100}px`;
+    el.dataset.fitKey = key;
+    el.classList.add("is-fit");
+}
+
+/** A title wraps between words; one word wider than the column (on a phone) shrinks the title until it fits. */
+function settle(el: HTMLElement) {
+    const key = `${el.parentElement?.clientWidth}:${window.innerWidth}`;
+    if (el.dataset.fitKey === key) return;
+    el.dataset.fitKey = key;
+    el.style.fontSize = "";
+    const words = Array.from(el.querySelectorAll<HTMLElement>(".wb"));
+    const room = el.clientWidth;
+    const widest = Math.max(0, ...words.map((w) => w.getBoundingClientRect().width));
+    if (room && widest > room) {
+        const now = parseFloat(getComputedStyle(el).fontSize);
+        el.style.fontSize = `${Math.floor(((now * room) / widest) * 0.98)}px`;
+    }
 }
 
 function splitChars(el: HTMLElement) {
@@ -34,13 +54,23 @@ function splitChars(el: HTMLElement) {
     const walk = (node: Node) => {
         Array.from(node.childNodes).forEach((child) => {
             if (child.nodeType === Node.TEXT_NODE) {
+                // Letters sit inside a word that never breaks, so a title wraps only between words.
                 const frag = document.createDocumentFragment();
-                Array.from(child.textContent || "").forEach((ch) => {
-                    const s = document.createElement("span");
-                    s.className = "ch";
-                    s.textContent = ch;
-                    if (ch === " ") s.style.whiteSpace = "pre";
-                    frag.appendChild(s);
+                (child.textContent || "").split(/(\s+)/).forEach((part) => {
+                    if (!part) return;
+                    if (/^\s+$/.test(part)) {
+                        frag.appendChild(document.createTextNode(" "));
+                        return;
+                    }
+                    const word = document.createElement("span");
+                    word.className = "wb";
+                    Array.from(part).forEach((ch) => {
+                        const s = document.createElement("span");
+                        s.className = "ch";
+                        s.textContent = ch;
+                        word.appendChild(s);
+                    });
+                    frag.appendChild(word);
                 });
                 child.replaceWith(frag);
             } else if (child.nodeType === Node.ELEMENT_NODE) {
@@ -83,22 +113,33 @@ function splitWords(el: HTMLElement) {
 }
 
 function scramble(el: HTMLElement) {
-    const final = el.dataset.text || el.textContent || "";
-    el.dataset.text = final;
     if (el.dataset.running) return;
+    // Only the label's own words change; icons beside them (the arrow) stay untouched.
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.textContent?.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) });
+    const node = walker.nextNode() as Text | null;
+    if (!node) return;
+    const final = node.data;
     el.dataset.running = "1";
+    // Hold the label's width while the glyphs run, so nothing beside it moves.
+    const prev = { width: el.style.width, ws: el.style.whiteSpace, display: el.style.display };
+    if (getComputedStyle(el).display === "inline") el.style.display = "inline-block";
+    el.style.width = `${el.getBoundingClientRect().width}px`;
+    el.style.whiteSpace = "nowrap";
     let frame = 0;
-    const total = Math.min(18, 6 + final.length);
+    const total = Math.min(16, 6 + final.length);
     const tick = () => {
         frame++;
         const done = Math.floor((frame / total) * final.length);
-        el.textContent = final
+        node.data = final
             .split("")
-            .map((ch, i) => (i < done || ch === " " ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
+            .map((ch, i) => (i < done || !/[A-Za-z0-9]/.test(ch) ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
             .join("");
         if (frame < total) requestAnimationFrame(tick);
         else {
-            el.textContent = final;
+            node.data = final;
+            el.style.width = prev.width;
+            el.style.whiteSpace = prev.ws;
+            el.style.display = prev.display;
             delete el.dataset.running;
         }
     };
@@ -111,19 +152,33 @@ export default function Motion() {
         const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const cleanups: Array<() => void> = [];
 
+        // Titles are split into words and letters first, so wrapping and fitting measure the real thing.
+        document.querySelectorAll<HTMLElement>("[data-chars]").forEach(splitChars);
+        const titles = Array.from(document.querySelectorAll<HTMLElement>("[data-chars]:not([data-fit])"));
+
         // Giant type fills its line. Fonts change the measure, so fit again once they load.
         const fits = Array.from(document.querySelectorAll<HTMLElement>("[data-fit]"));
-        const fitAll = () => fits.forEach(fit);
-        fitAll();
-        document.fonts?.ready.then(fitAll);
-        document.fonts?.addEventListener("loadingdone", fitAll);
-        window.addEventListener("load", fitAll);
+        const fitAll = () => {
+            fits.forEach(fit);
+            titles.forEach(settle);
+        };
+        const refit = () => {
+            [...fits, ...titles].forEach((el) => delete el.dataset.fitKey);
+            fitAll();
+        };
+        // Fit once the real font is in (or after a short wait), so giant type appears once, at its size.
+        if (!document.fonts || document.fonts.status === "loaded") fitAll();
+        else window.setTimeout(fitAll, 1200);
+        document.fonts?.ready.then(refit);
+        document.fonts?.addEventListener("loadingdone", refit);
+        window.addEventListener("load", refit);
         cleanups.push(() => {
-            document.fonts?.removeEventListener("loadingdone", fitAll);
-            window.removeEventListener("load", fitAll);
+            document.fonts?.removeEventListener("loadingdone", refit);
+            window.removeEventListener("load", refit);
         });
         const ro = new ResizeObserver(fitAll);
         fits.forEach((el) => el.parentElement && ro.observe(el.parentElement));
+        titles.forEach((el) => el.parentElement && ro.observe(el.parentElement));
         cleanups.push(() => ro.disconnect());
 
         // Smooth scrolling.
@@ -158,7 +213,6 @@ export default function Motion() {
         cleanups.push(() => document.removeEventListener("click", onClick));
 
         // Letters and blocks that enter once.
-        document.querySelectorAll<HTMLElement>("[data-chars]").forEach(splitChars);
         const io = new IntersectionObserver(
             (entries) =>
                 entries.forEach((entry) => {
@@ -184,6 +238,17 @@ export default function Motion() {
             });
         };
         paint();
+        // A practice panel stops drawing its ground once the next panel has slid over it.
+        const panels = Array.from(document.querySelectorAll<HTMLElement>(".panel"));
+        const cover = () => {
+            panels.forEach((p, i) => {
+                const next = panels[i + 1];
+                const hidden = Boolean(next && next.getBoundingClientRect().top <= 1);
+                if (hidden) p.dataset.covered = "1";
+                else delete p.dataset.covered;
+            });
+        };
+        cover();
         // The header steps out of the way while reading down and returns on the way up.
         let lastY = window.scrollY;
         const header = () => {
@@ -193,12 +258,18 @@ export default function Motion() {
                 lastY = y;
             }
         };
-        const onScroll = () => requestAnimationFrame(() => {
-            paint();
-            header();
-        });
+        let ticking = false;
+        const onScroll = () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                ticking = false;
+                paint();
+                header();
+                cover();
+            });
+        };
         window.addEventListener("scroll", onScroll, { passive: true });
-        lenis?.on("scroll", onScroll);
         cleanups.push(() => window.removeEventListener("scroll", onScroll));
 
         // Labels decode on hover.
