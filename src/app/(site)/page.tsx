@@ -38,7 +38,7 @@ export default async function Home() {
                     <span className="lbl">(Scroll)</span>
                     <div className="intro__copy">
                         <h1 id="hero-h" className="lbl">AI and software for growing businesses</h1>
-                        <p className="lbl intro__lead">Since 2019 we find the manual work, build the AI that does it and keep it running. The first audit is free.</p>
+                        <p className="intro__lead">Since 2019 we find the manual work, build the AI that does it and keep it running. The first audit is free.</p>
                     </div>
                     <Index n={1} />
                 </div>
