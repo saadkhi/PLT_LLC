@@ -82,6 +82,10 @@ ul, ol { list-style: none; }
 .hdr { position: fixed; inset: 0 0 auto; z-index: 50; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: start; padding: var(--pad); color: #fff; pointer-events: none; transition: transform 0.6s var(--ease); }
 .hdr > * { pointer-events: auto; }
 .hdr-hide .hdr { transform: translateY(-140%); }
+/* Once the page has moved, the header sits on its own dark ground so it never prints over content. */
+.hdr::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(5, 6, 8, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+.hdr-solid .hdr::before { opacity: 1; }
+.menu-open .hdr::before { opacity: 0; }
 .hdr__mark { grid-column: 1; width: clamp(30px, 1.2vw + 16px, 46px); }
 .hdr__name { grid-column: 2 / span 2; }
 .hdr__nav { grid-column: 5 / span 6; }
@@ -183,12 +187,17 @@ a:hover > .arw, .cta:hover .arw, .row:hover .arw { transform: translate(3px, -3p
 /* ------------------------------------------------------------ /04 services: giant stacked words */
 .svc { position: relative; overflow: hidden; padding-bottom: clamp(80px, 14vh, 160px); border-top: 1px solid var(--line); }
 .svc__list { position: relative; z-index: 2; padding: clamp(40px, 8vh, 90px) var(--pad) 0; }
-.svc__list a { position: relative; display: block; text-align: center; }
+/* Each service is a row: the giant word fills its own cell and the note sits in a column of its
+   own on the right, so the two never overlap. A hairline separates the rows. */
+.svc__list li { border-top: 1px solid var(--line); }
+.svc__list li:last-child { border-bottom: 1px solid var(--line); }
+.svc__list a { display: grid; grid-template-columns: minmax(0, 1fr) clamp(150px, 15vw, 250px); gap: var(--gap); align-items: center; padding: clamp(8px, 1.1vw, 18px) 0; }
+.svc__fit { display: block; min-width: 0; }
 .svc__word { color: var(--paper); transition: color 0.4s ease; }
-.svc__list a:hover .svc__word { color: transparent; -webkit-text-stroke: 1.5px var(--paper); }
-.svc__note { position: absolute; right: 0; top: 50%; transform: translateY(-50%); max-width: 18ch; text-align: right; opacity: 0; transition: opacity 0.4s ease, transform 0.5s var(--ease); }
-.svc__list a:hover .svc__note, .svc__list a:focus-visible .svc__note { opacity: 1; transform: translate(0, -50%); }
-.svc__list li + li { margin-top: -0.02em; }
+/* Hover dims the word rather than outlining it: outlines show the font's overlapping shapes. */
+.svc__list a:hover .svc__word, .svc__list a:focus-visible .svc__word { color: rgba(236, 235, 230, 0.3); }
+.svc__note { text-align: right; color: var(--dim); transition: color 0.4s ease, transform 0.5s var(--ease); }
+.svc__list a:hover .svc__note, .svc__list a:focus-visible .svc__note { color: var(--paper); transform: translateX(-6px); }
 
 /* ------------------------------------------------------------ /05 team */
 .crew { position: relative; margin-top: clamp(72px, 12vh, 140px); }
@@ -384,7 +393,8 @@ a.card:hover .card__media img, .card:hover .card__media img { transform: scale(1
   .thumbs { top: 50%; }
   .reel__frame { aspect-ratio: 3 / 4; }
   .agent-log { font-size: var(--fs-label); }
-  .svc__note { display: none; }
+  .svc__list a { grid-template-columns: 1fr; gap: 6px; }
+  .svc__note { text-align: left; }
   .crew__photo { aspect-ratio: 4 / 5; }
   .crew__tag--b { left: var(--pad); top: auto; bottom: 18%; }
   .crew__tag--c { right: var(--pad); top: 12%; }

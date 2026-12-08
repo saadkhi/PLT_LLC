@@ -253,11 +253,13 @@ export default function Motion() {
         let lastY = window.scrollY;
         const header = () => {
             const y = window.scrollY;
+            root.classList.toggle("hdr-solid", y > 40);
             if (Math.abs(y - lastY) > 6) {
                 root.classList.toggle("hdr-hide", y > lastY && y > 120 && !root.classList.contains("menu-open"));
                 lastY = y;
             }
         };
+        header();
         let ticking = false;
         const onScroll = () => {
             if (ticking) return;

@@ -147,7 +147,9 @@ export default async function Home() {
                     {services.map((s) => (
                         <li key={s.word}>
                             <a href={s.href}>
-                                <span className="svc__word" data-fit data-fit-max="17">{s.word}</span>
+                                <span className="svc__fit">
+                                    <span className="svc__word" data-fit data-fit-max="17">{s.word}</span>
+                                </span>
                                 <span className="svc__note lbl">{s.note}</span>
                             </a>
                         </li>
