@@ -32,6 +32,12 @@ export async function POST(request: Request) {
     } catch (error: any) {
         const errLog = `[${new Date().toISOString()}] Login error: ${error}\n`;
         console.error(errLog);
+        if (error?.status === 503) {
+            return NextResponse.json(
+                { error: 'Admin sign-in is not set up yet. Add ADMIN_USERNAME and ADMIN_PASSWORD for Production in Vercel, then redeploy.' },
+                { status: 503 },
+            );
+        }
         if (error?.status === 429) {
             return NextResponse.json({ error: 'Too many login attempts' }, { status: 429, headers: { 'Retry-After': `${error.retryAfter || 900}` } });
         }

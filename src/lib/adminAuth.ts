@@ -117,7 +117,9 @@ export async function verifyAdminCredentials(username: string, password: string)
 export async function ensureLoginConfigured() {
   const user = await prisma.adminUser.findFirst();
   if (!process.env.ADMIN_PASSWORD && !user) {
-    throw new Error('ADMIN_PASSWORD is not configured and no admin user exists. Login is disabled.');
+    const error = new Error('ADMIN_PASSWORD is not configured and no admin user exists. Login is disabled.');
+    (error as any).status = 503;
+    throw error;
   }
 }
 
