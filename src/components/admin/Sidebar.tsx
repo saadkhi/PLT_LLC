@@ -29,7 +29,7 @@ const navItems = [
     { name: 'Projects', href: '/admin/projects', icon: Construction },
     { name: 'Offices', href: '/admin/offices', icon: MapPin },
     { name: 'Social Links', href: '/admin/social-links', icon: Share2 },
-    { name: 'Settings', href: '/admin/settings', icon: Settings },
+    { name: 'Change password', href: '/admin/settings', icon: Settings },
 ];
 
 const Sidebar = () => {

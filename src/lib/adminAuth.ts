@@ -88,20 +88,26 @@ export async function verifyAdminCredentials(username: string, password: string)
     }
   }
 
-  const adminPassword = process.env.ADMIN_PASSWORD;
-  const adminUsername = process.env.ADMIN_USERNAME || 'admin';
+  // Password reset from the hosting settings: signing in with ADMIN_USERNAME and ADMIN_PASSWORD
+  // (set in Vercel) creates that admin, or makes that password the account's password. Each value
+  // resets once: after the admin picks a new password in the app, the old ADMIN_PASSWORD no longer
+  // opens the account. Set a different ADMIN_PASSWORD to reset again.
+  const adminPassword = process.env.ADMIN_PASSWORD?.trim();
+  const adminUsername = (process.env.ADMIN_USERNAME || 'admin').trim();
 
   if (adminPassword && cleanUsername === adminUsername && cleanPassword === adminPassword) {
+    const hashed = await hashPassword(cleanPassword);
     if (!user) {
-      const hashed = await hashPassword(cleanPassword);
-      return prisma.adminUser.create({ data: { username: cleanUsername, password: hashed } });
+      return prisma.adminUser.create({ data: { username: cleanUsername, password: hashed, resetKey: hashed } });
     }
 
-    if (!isBcryptHash(user.password)) {
-      const hashed = await hashPassword(cleanPassword);
-      await prisma.adminUser.update({ where: { id: user.id }, data: { password: hashed } });
+    if (user.resetKey && (await bcrypt.compare(cleanPassword, user.resetKey))) {
+      // This reset was already used and the password has since been changed.
+      return null;
     }
 
+    await prisma.adminUser.update({ where: { id: user.id }, data: { password: hashed, resetKey: hashed } });
+    await prisma.adminSession.deleteMany({ where: { adminUserId: user.id } });
     return user;
   }
 

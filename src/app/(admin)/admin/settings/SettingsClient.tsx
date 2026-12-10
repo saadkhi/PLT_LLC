@@ -42,7 +42,7 @@ export default function AdminSettingsPage() {
 
             if (res.ok) {
                 // The server has already ended all sessions for this admin.
-                setSuccess('Credentials updated. Redirecting to login in 3 seconds.');
+                setSuccess('Password changed. Sign in again with your new password (taking you there in 3 seconds).');
                 setTimeout(() => {
                     router.push('/admin/login');
                     router.refresh();
@@ -61,7 +61,8 @@ export default function AdminSettingsPage() {
 
     return (
         <div className="max-w-2xl">
-            <h2 className="text-2xl font-semibold text-gray-900 tracking-tight mb-8">System Settings</h2>
+            <h2 className="text-2xl font-semibold text-gray-900 tracking-tight mb-2">Change password</h2>
+            <p className="text-sm text-gray-500 mb-8">Enter the password you signed in with, then your new one. You can change your username here too.</p>
 
             <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-10 border border-gray-100 shadow-xl shadow-gray-100/50 space-y-8">
                 {(error || success) && (
@@ -73,7 +74,7 @@ export default function AdminSettingsPage() {
 
                 <div className="space-y-6">
                     <div className="space-y-2">
-                        <label className="block text-xs font-semibold text-gray-400 ml-1">Administrative Username</label>
+                        <label className="block text-xs font-semibold text-gray-400 ml-1">Username</label>
                         <input
                             type="text"
                             value={username}
@@ -97,7 +98,7 @@ export default function AdminSettingsPage() {
                     </div>
 
                     <div className="space-y-2">
-                        <label className="block text-xs font-semibold text-gray-400 ml-1">New Secure Password</label>
+                        <label className="block text-xs font-semibold text-gray-400 ml-1">New password (at least 10 characters)</label>
                         <input
                             type="password"
                             value={password}
@@ -129,7 +130,7 @@ export default function AdminSettingsPage() {
                         disabled={loading}
                         className="bg-navy-900 text-white px-10 py-5 rounded-2xl font-semibold text-sm hover:bg-gray-800 transition shadow-xl shadow-gray-200 disabled:opacity-50"
                     >
-                        {loading ? 'Saving Changes...' : 'Update Records'}
+                        {loading ? 'Saving...' : 'Save new password'}
                     </button>
                 </div>
             </form>

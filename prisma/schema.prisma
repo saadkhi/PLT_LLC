@@ -116,6 +116,8 @@ model AdminUser {
   id       Int            @id @default(autoincrement())
   username String         @unique
   password String
+  /// Hash of the ADMIN_PASSWORD last used to reset this account, so each reset works only once.
+  resetKey String?
   sessions AdminSession[]
 }
 
